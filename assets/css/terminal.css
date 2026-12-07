@@ -3008,7 +3008,8 @@ html.system-booting #header-fuel-btn {
 
 .featured-spotlight-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: start;
   gap: 2rem;
   padding: 2rem;
 }
@@ -3181,7 +3182,7 @@ html.system-booting #header-fuel-btn {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: 100%;
+  height: auto;
 }
 
 .featured-preview-header {
@@ -3249,21 +3250,19 @@ html.system-booting #header-fuel-btn {
   align-items: center;
   justify-content: center;
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 340px;
-  height: auto;
+  flex: 0 0 auto;
   background: radial-gradient(circle at center, rgba(16, 26, 42, 0.7) 0%, rgba(2, 4, 8, 0.98) 100%);
   overflow: hidden;
   text-decoration: none;
   border-bottom: 1px solid var(--border-subtle);
   cursor: pointer;
-  padding: 0.85rem;
+  padding: 0.5rem;
   box-sizing: border-box;
 }
 
 .featured-preview-img {
   max-width: 100%;
-  max-height: 100%;
+  max-height: 460px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -3323,12 +3322,12 @@ html.system-booting #header-fuel-btn {
 
 .featured-thumb-strip {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.35rem;
   padding: 0.65rem 0.85rem;
   background: rgba(4, 6, 10, 0.95);
   border-top: 1px solid var(--border-subtle);
-  margin-top: auto;
+  margin-top: 0;
 }
 
 .featured-thumb-btn {
@@ -3348,7 +3347,8 @@ html.system-booting #header-fuel-btn {
 .featured-thumb-btn img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: top center;
   background: rgba(2, 4, 8, 0.9);
   display: block;
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -3396,7 +3396,7 @@ html.system-booting #header-fuel-btn {
 
 @media (max-width: 600px) {
   .featured-preview-stage {
-    height: 280px;
+    height: auto;
   }
   .featured-highlights-grid {
     grid-template-columns: 1fr;

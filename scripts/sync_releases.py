@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Vapok Gaming — Multi-Game Releases Synchronizer with Live Thunderstore & Discord Metrics
+Vapok Gaming — Multi-Game Releases Synchronizer with Live Thunderstore, CurseForge & Discord Metrics
 Synchronizes:
 - Valheim Releases from /home/vapok/Modding/Releases
 - Techtonica Releases from /home/vapok/Modding/Techtonica/Releases
-Fetches live metrics from Thunderstore APIs and Discord invite.
+- WoW: Forever Addons from /home/vapok/Modding/WoW Forever
+Fetches live metrics from Thunderstore APIs, CurseForge (cfwidget API), and Discord invite.
 """
 
 import os
@@ -39,6 +40,114 @@ GAME_CONFIGS = [
         "community": "techtonica",
         "releases_dir": "/home/vapok/Modding/Techtonica/Releases",
         "ts_api": "https://thunderstore.io/c/techtonica/api/v1/package/"
+    }
+]
+
+WOW_ADDON_CONFIGS = [
+    {
+        "slug": "community-dkp-forever",
+        "name": "CommunityDKP Forever",
+        "game": "WoW: Forever",
+        "category": "wow-forever",
+        "source_dir": "/home/vapok/Modding/WoW Forever/CommunityDKPForever",
+        "toc_file": "CommunityDKPForever.toc",
+        "curseforge_project_id": "1832318",
+        "curseforge_url": "https://www.curseforge.com/wow/addons/community-dkp-forever-premier-raiding-guild-dkp",
+        "website_url": "https://github.com/Vapok/CommunityDKPForever",
+        "wiki_url": "https://github.com/Vapok/CommunityDKPForever/wiki/Home",
+        "description": "Complete guild & Community Teams DKP management, live loot bidding, Zero Sum Roll, raid timer, and history tracking built for World of Warcraft: Forever.",
+        "image": "/assets/images/mods/community-dkp-forever/community-dkp-forever-og.png",
+        "telemetry": False,
+        "gallery": [
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/01-roster-window.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/01-roster-window.png",
+                "title": "Main DKP Roster Window",
+                "desc": "Live Guild & Community Team DKP roster with class filters, raid status, and bidding controls."
+            },
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/02-mode-tabs-guild-community.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/02-mode-tabs-guild-community.png",
+                "title": "Guild Mode & Community Teams Tabs",
+                "desc": "Run guild raids and cross-guild PUG or Community Teams side by side with isolated rosters and history."
+            },
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/03-officer-bidding.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/03-officer-bidding.png",
+                "title": "Officer Bidding Window",
+                "desc": "Live auction control panel tracking bids, rolls, tie highlights, and instant item awards."
+            },
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/04-player-bidding.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/04-player-bidding.png",
+                "title": "Raider Bid Window",
+                "desc": "Clean raider interface for submitting minimum, custom, or roll-based bids during boss loot."
+            },
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/05-community-manage-team.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/05-community-manage-team.png",
+                "title": "Community Team Management",
+                "desc": "Create teams, share Team Codes, and assign Leader, Co-Leader, and Master Looter roles."
+            },
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/06-adjust-dkp.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/06-adjust-dkp.png",
+                "title": "Adjust DKP & Raid Timer",
+                "desc": "Boss kill bonuses, automated raid interval timers, manual adjustments, decay, and Zero Sum payouts."
+            },
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/07-loot-history.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/07-loot-history.png",
+                "title": "Loot Audit History",
+                "desc": "Complete searchable record of every awarded item, winning DKP cost or roll, boss, and zone."
+            },
+            {
+                "image": "/assets/images/mods/community-dkp-forever/gallery/08-dkp-modes.png",
+                "thumb": "/assets/images/mods/community-dkp-forever/gallery/08-dkp-modes.png",
+                "title": "DKP Modes & Zero Sum Roll",
+                "desc": "Configure Minimum Bid, Static Values, Roll-Based Bidding, or Zero-Sum DKP with Roll support."
+            }
+        ]
+    },
+    {
+        "slug": "questloghelper",
+        "name": "QuestLogHelper",
+        "game": "WoW: Forever",
+        "category": "wow-forever",
+        "source_dir": "/home/vapok/Modding/WoW Forever/QuestLogHelper",
+        "toc_file": "QuestLogHelper.toc",
+        "curseforge_project_id": "1850638",
+        "curseforge_url": "https://www.curseforge.com/wow/addons/quest-log-helper-easier-quest-tracking",
+        "website_url": "https://github.com/Vapok/QuestLogHelper",
+        "description": "Control automatic quest tracking, track or untrack quests in bulk, filter by difficulty/status/dungeon exclusion, and bulk abandon selected quests in World of Warcraft: Forever.",
+        "image": "/assets/images/mods/questloghelper/questloghelper-og.png",
+        "telemetry": False,
+        "gallery": [
+            {
+                "image": "/assets/images/mods/questloghelper/gallery/01-filter-menu.png",
+                "thumb": "/assets/images/mods/questloghelper/gallery/01-filter-menu.png",
+                "title": "Quest Filter Menu & Abandon All",
+                "desc": "Filter by Completed, Grey, Green, Yellow, Orange, Red, Below Level, and Exclude Dungeons."
+            },
+            {
+                "image": "/assets/images/mods/questloghelper/gallery/02-gear-menu.png",
+                "thumb": "/assets/images/mods/questloghelper/gallery/02-gear-menu.png",
+                "title": "Quest Log Gear Menu",
+                "desc": "Toggle Auto-Track Quests directly from the Quest Log gear menu without touching console commands."
+            },
+            {
+                "image": "/assets/images/mods/questloghelper/gallery/03-tooltip.png",
+                "thumb": "/assets/images/mods/questloghelper/gallery/03-tooltip.png",
+                "title": "Bulk Tracking Checkboxes & Tooltips",
+                "desc": "Zone and All Quests checkboxes with live tracked counts and clear action tooltips."
+            },
+            {
+                "image": "/assets/images/mods/questloghelper/gallery/04-options.png",
+                "thumb": "/assets/images/mods/questloghelper/gallery/04-options.png",
+                "title": "Addon Options & Filter Mode",
+                "desc": "Switch between OR and AND filter logic and manage account-wide auto-tracking settings."
+            }
+        ]
     }
 ]
 
@@ -172,6 +281,34 @@ def fetch_thunderstore_metrics(community, api_url):
         print(f"[{community.upper()}] Warning: Could not fetch Thunderstore API ({e}).")
     return metrics, total
 
+def fetch_curseforge_metrics(project_id):
+    result = {
+        "downloads": 0,
+        "downloads_formatted": "",
+        "curseforge_url": "",
+        "thumbnail": ""
+    }
+    if not project_id:
+        return result
+    url = f"https://api.cfwidget.com/{project_id}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "VapokModdingSync/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            dl_obj = data.get("downloads") or {}
+            dl = int(dl_obj.get("total", 0) or 0)
+            urls_obj = data.get("urls") or {}
+            cf_url = urls_obj.get("curseforge") or urls_obj.get("project") or ""
+            thumb = data.get("thumbnail") or ""
+            result["downloads"] = dl
+            result["downloads_formatted"] = format_count(dl) if dl > 0 else ""
+            result["curseforge_url"] = cf_url
+            result["thumbnail"] = thumb
+            print(f"[CURSEFORGE] Project {project_id}: {dl:,} downloads")
+    except Exception as e:
+        print(f"[CURSEFORGE] Warning: Could not fetch project {project_id} ({e}).")
+    return result
+
 def fetch_discord_metrics(invite_code="5YAJkRFBXt"):
     url = f"https://discord.com/api/v9/invites/{invite_code}?with_counts=true"
     result = {
@@ -229,8 +366,8 @@ def sync():
         folders = sorted(os.listdir(releases_dir))
 
         for folder_name in folders:
-            # Exclude SpikeHimself, unreleased WIP mods, or non-Vapok releases
-            if folder_name.lower() in ["xportal-vapok", "xportal"]:
+            # Exclude SpikeHimself, unreleased WIP mods, Hexium mirror builds, or non-Vapok releases
+            if folder_name.lower() in ["xportal-vapok", "xportal"] or folder_name.lower().endswith("-hexium"):
                 continue
 
             folder_path = os.path.join(releases_dir, folder_name)
@@ -323,6 +460,8 @@ def sync():
             recipes_url = override.get("recipes_url", "") if override else ""
             recipes_yaml = f'recipes_url: "{recipes_url}"\n' if recipes_url else ""
             image_url = override.get("image", "") if override else ""
+            if not image_url and os.path.exists(os.path.join(mod_img_dir, f"{slug}-og.png")):
+                image_url = f"/assets/images/mods/{slug}/{slug}-og.png"
             image_yaml = f'image: "{image_url}"\n' if image_url else ""
 
             if override and "custom_banner" in override and "## 📦 Backpack Catalogue" in readme_content:
@@ -398,7 +537,156 @@ has_changelog: {str(bool(changelog_content)).lower()}
                 mod_entry["image"] = image_url
             processed_mods.append(mod_entry)
 
-    # Save to _data/mods.yml as fallback
+    # Sync World of Warcraft: Forever addons (CurseForge)
+    for wow_cfg in WOW_ADDON_CONFIGS:
+        source_dir = wow_cfg["source_dir"]
+        if not os.path.exists(source_dir):
+            print(f"Skipping {wow_cfg['name']}: {source_dir} does not exist.")
+            continue
+
+        slug = wow_cfg["slug"]
+        mod_name = wow_cfg["name"]
+        mod_game = wow_cfg["game"]
+        mod_category = wow_cfg["category"]
+        website_url = wow_cfg["website_url"]
+        wiki_url = wow_cfg.get("wiki_url", "")
+        project_id = wow_cfg["curseforge_project_id"]
+        cf_url = wow_cfg["curseforge_url"]
+        description = wow_cfg["description"]
+        image_url = wow_cfg.get("image", "")
+        mod_telemetry = wow_cfg.get("telemetry", False)
+        gallery_items = wow_cfg.get("gallery", [])
+
+        # Parse Version from .toc file
+        version = "1.0.0"
+        toc_path = os.path.join(source_dir, wow_cfg["toc_file"])
+        if os.path.exists(toc_path):
+            with open(toc_path, "r", encoding="utf-8-sig", errors="replace") as tf:
+                toc_text = tf.read()
+                m_ver = re.search(r'^##\s*Version:\s*(.+)$', toc_text, re.MULTILINE)
+                if m_ver:
+                    version = m_ver.group(1).strip()
+
+        # Fetch live CurseForge metrics
+        cf_metrics = fetch_curseforge_metrics(project_id)
+        cf_dl = cf_metrics.get("downloads", 0)
+        total_all_downloads += cf_dl
+        downloads_formatted = cf_metrics.get("downloads_formatted", "")
+        if cf_metrics.get("curseforge_url"):
+            cf_url = cf_metrics["curseforge_url"]
+
+        # Ensure icon.png exists in assets/images/mods/{slug}/
+        mod_img_dir = os.path.join(ASSETS_IMG_DIR, slug)
+        os.makedirs(mod_img_dir, exist_ok=True)
+        dest_icon = os.path.join(mod_img_dir, "icon.png")
+        icon_rel_path = f"/assets/images/mods/{slug}/icon.png"
+        if not os.path.exists(dest_icon) and cf_metrics.get("thumbnail"):
+            try:
+                req = urllib.request.Request(cf_metrics["thumbnail"], headers={"User-Agent": "VapokModdingSync/1.0"})
+                with urllib.request.urlopen(req, timeout=10) as resp, open(dest_icon, "wb") as out_f:
+                    out_f.write(resp.read())
+            except Exception as e:
+                print(f"  Warning: Could not download icon for {mod_name}: {e}")
+        if not os.path.exists(dest_icon):
+            icon_rel_path = ""
+
+        # Read README.md
+        readme_path = os.path.join(source_dir, "README.md")
+        readme_content = ""
+        if os.path.exists(readme_path):
+            with open(readme_path, "r", encoding="utf-8-sig", errors="replace") as f:
+                readme_content = enable_kramdown_html_markdown(f.read())
+                readme_content = readme_content.replace("(CHANGELOG.md)", "(#tab-changelog)")
+
+        # Read CHANGELOG.md
+        changelog_path = os.path.join(source_dir, "CHANGELOG.md")
+        changelog_content = ""
+        if os.path.exists(changelog_path):
+            with open(changelog_path, "r", encoding="utf-8-sig", errors="replace") as f:
+                changelog_content = enable_kramdown_html_markdown(f.read())
+
+        with open(os.path.join(CHANGELOGS_DIR, f"{slug}.md"), "w", encoding="utf-8") as cf:
+            cf.write(changelog_content)
+        data_changelog_dir = os.path.join(DATA_DIR, "changelogs")
+        if os.path.exists(data_changelog_dir):
+            with open(os.path.join(data_changelog_dir, f"{slug}.md"), "w", encoding="utf-8") as dcf:
+                dcf.write(changelog_content)
+
+        gallery_yaml = ""
+        if gallery_items:
+            gallery_yaml = "gallery:\n"
+            for gi in gallery_items:
+                gallery_yaml += f"  - image: \"{gi['image']}\"\n"
+                gallery_yaml += f"    thumb: \"{gi['thumb']}\"\n"
+                gallery_yaml += f"    title: {json.dumps(gi['title'])}\n"
+                gallery_yaml += f"    desc: {json.dumps(gi['desc'])}\n"
+
+        wiki_yaml = f'wiki_url: "{wiki_url}"\n' if wiki_url else ""
+        image_yaml = f'image: "{image_url}"\n' if image_url else ""
+        telemetry_yaml = f"telemetry: {str(mod_telemetry).lower()}\n"
+
+        frontmatter = f"""---
+layout: mod
+title: "{mod_name}"
+slug: "{slug}"
+name: "{mod_name}"
+game: "{mod_game}"
+category: "{mod_category}"
+version: "v{version}"
+status: "ACTIVE"
+badge_color: "mint"
+website_url: "{website_url}"
+{wiki_yaml}curseforge_url: "{cf_url}"
+curseforge_project_id: "{project_id}"
+downloads: "{downloads_formatted}"
+downloads_source: "CF"
+icon: "{icon_rel_path}"
+description: {json.dumps(description)}
+dependencies:
+  []
+has_changelog: {str(bool(changelog_content)).lower()}
+{telemetry_yaml}{image_yaml}{gallery_yaml}---
+
+{readme_content}
+"""
+        mod_file_path = os.path.join(MODS_DIR, f"{slug}.md")
+        with open(mod_file_path, "w", encoding="utf-8") as mf:
+            mf.write(frontmatter)
+
+        print(f"  Synced: {mod_name} [{mod_game}] (v{version}) [Downloads: {downloads_formatted or 'N/A'}]")
+        mod_entry = {
+            "id": slug,
+            "slug": slug,
+            "name": mod_name,
+            "game": mod_game,
+            "category": mod_category,
+            "version": f"v{version}",
+            "status": "ACTIVE",
+            "badge_color": "mint",
+            "website_url": website_url,
+            "curseforge_url": cf_url,
+            "curseforge_project_id": project_id,
+            "downloads": downloads_formatted,
+            "downloads_source": "CF",
+            "icon": icon_rel_path,
+            "url": f"/mods/{slug}/",
+            "description": description,
+            "dependencies": [],
+            "telemetry": mod_telemetry
+        }
+        if wiki_url:
+            mod_entry["wiki_url"] = wiki_url
+        if image_url:
+            mod_entry["image"] = image_url
+        processed_mods.append(mod_entry)
+
+    write_mods_yml(processed_mods)
+    stats_data = write_stats_yml(processed_mods, total_all_downloads)
+
+    print(f"\nSuccessfully synced {len(processed_mods)} mods across all games! Total Downloads: {stats_data['total_downloads']} | Discord: {stats_data['discord_members']}")
+
+
+def write_mods_yml(processed_mods):
     with open(os.path.join(DATA_DIR, "mods.yml"), "w", encoding="utf-8") as dmf:
         for mod in processed_mods:
             dmf.write(f"- id: \"{mod['id']}\"\n")
@@ -407,19 +695,32 @@ has_changelog: {str(bool(changelog_content)).lower()}
             dmf.write(f"  game: \"{mod['game']}\"\n")
             dmf.write(f"  category: \"{mod['category']}\"\n")
             dmf.write(f"  version: \"{mod['version']}\"\n")
-            dmf.write(f"  status: \"{mod['status']}\"\n")
-            dmf.write(f"  badge_color: \"{mod['badge_color']}\"\n")
+            dmf.write(f"  status: \"{mod.get('status', 'ACTIVE')}\"\n")
+            dmf.write(f"  badge_color: \"{mod.get('badge_color', 'mint')}\"\n")
             dmf.write(f"  website_url: \"{mod['website_url']}\"\n")
+            if mod.get("wiki_url"):
+                dmf.write(f"  wiki_url: \"{mod['wiki_url']}\"\n")
             if mod.get("nexusmods_url"):
                 dmf.write(f"  nexusmods_url: \"{mod['nexusmods_url']}\"\n")
-            dmf.write(f"  thunderstore_url: \"{mod['thunderstore_url']}\"\n")
-            dmf.write(f"  downloads: \"{mod['downloads']}\"\n")
-            dmf.write(f"  icon: \"{mod['icon']}\"\n")
+            if mod.get("thunderstore_url"):
+                dmf.write(f"  thunderstore_url: \"{mod['thunderstore_url']}\"\n")
+            if mod.get("curseforge_url"):
+                dmf.write(f"  curseforge_url: \"{mod['curseforge_url']}\"\n")
+            if mod.get("curseforge_project_id"):
+                dmf.write(f"  curseforge_project_id: \"{mod['curseforge_project_id']}\"\n")
+            dmf.write(f"  downloads: \"{mod.get('downloads', '')}\"\n")
+            if mod.get("downloads_source"):
+                dmf.write(f"  downloads_source: \"{mod['downloads_source']}\"\n")
+            dmf.write(f"  icon: \"{mod.get('icon', '')}\"\n")
             dmf.write(f"  url: \"{mod['url']}\"\n")
             dmf.write(f"  description: {json.dumps(mod['description'])}\n")
+            if mod.get("recipes_url"):
+                dmf.write(f"  recipes_url: \"{mod['recipes_url']}\"\n")
+            if mod.get("image"):
+                dmf.write(f"  image: \"{mod['image']}\"\n")
             if not mod.get("telemetry", True):
                 dmf.write("  telemetry: false\n")
-            if mod['dependencies']:
+            if mod.get('dependencies'):
                 dmf.write("  dependencies:\n")
                 for dep in mod['dependencies']:
                     dmf.write(f"    - \"{dep}\"\n")
@@ -427,16 +728,18 @@ has_changelog: {str(bool(changelog_content)).lower()}
                 dmf.write("  dependencies: []\n")
             dmf.write("\n")
 
+
+def write_stats_yml(processed_mods, total_all_downloads):
     discord_stats = fetch_discord_metrics("5YAJkRFBXt")
 
-    # Save overall stats to _data/stats.yml
     stats_data = {
         "total_downloads_raw": total_all_downloads,
         "total_downloads": format_count(total_all_downloads) if total_all_downloads > 0 else "1.0M+",
         "active_mods": len(processed_mods),
-        "valheim_mods": len([m for m in processed_mods if m["category"] == "valheim"]),
-        "techtonica_mods": len([m for m in processed_mods if m["category"] == "techtonica"]),
-        "bepinex_mods": len([m for m in processed_mods if m["category"] == "bepinex"]),
+        "valheim_mods": len([m for m in processed_mods if m.get("category") == "valheim"]),
+        "techtonica_mods": len([m for m in processed_mods if m.get("category") == "techtonica"]),
+        "bepinex_mods": len([m for m in processed_mods if m.get("category") == "bepinex"]),
+        "wow_forever_mods": len([m for m in processed_mods if m.get("category") == "wow-forever"]),
         "discord_members": discord_stats["member_count"],
         "discord_members_raw": discord_stats["member_count_raw"],
         "discord_members_formatted": f"{discord_stats['member_count_raw']:,}",
@@ -448,10 +751,10 @@ has_changelog: {str(bool(changelog_content)).lower()}
         for k, v in stats_data.items():
             sf.write(f"{k}: \"{v}\"\n")
 
-    print(f"\nSuccessfully synced {len(processed_mods)} mods across all games! Total Downloads: {stats_data['total_downloads']} | Discord: {stats_data['discord_members']}")
+    return stats_data
 
 def sync_metrics_only():
-    print("Running in metrics-only sync mode (Thunderstore & Discord metrics)...")
+    print("Running in metrics-only sync mode (Thunderstore, CurseForge & Discord metrics)...")
     total_all_downloads = 0
     all_ts_metrics = {}
 
@@ -490,12 +793,18 @@ def sync_metrics_only():
             elif in_dependencies and stripped.startswith("- "):
                 dep = re.sub(r'^-\s*"?([^"]*)"?.*$', r'\1', stripped)
                 current_mod["dependencies"].append(dep)
-            elif ":" in line and not line.startswith(" "):
+            elif ":" in line and (not line.startswith(" ") or (line.startswith("  ") and not line.startswith("    "))):
                 in_dependencies = False
-            elif ":" in line and not in_dependencies:
                 k, v = line.split(":", 1)
                 k = k.strip()
-                v = v.strip().strip('"')
+                v = v.strip()
+                if v.startswith('"') and v.endswith('"'):
+                    try:
+                        v = json.loads(v)
+                    except Exception:
+                        v = v.strip('"')
+                else:
+                    v = v.strip('"')
                 if v == "true":
                     current_mod[k] = True
                 elif v == "false":
@@ -508,25 +817,36 @@ def sync_metrics_only():
     for mod in processed_mods:
         mod_id = mod.get("id", "")
         mod_name = mod.get("name", "")
-        pkg_keys = [
-            mod_id.lower(),
-            mod_name.lower(),
-            mod_id.replace("techtonica-", "").replace("bepinex-", "").lower(),
-            mod_name.replace(".", "_").lower()
-        ]
-        matched_metric = None
-        for k in pkg_keys:
-            if k in all_ts_metrics:
-                matched_metric = all_ts_metrics[k]
-                break
+        cf_pid = mod.get("curseforge_project_id", "")
 
-        if matched_metric:
-            dl_formatted = matched_metric.get("downloads_formatted", "")
-            if dl_formatted:
-                mod["downloads"] = dl_formatted
-            ts_url = matched_metric.get("thunderstore_url")
-            if ts_url:
-                mod["thunderstore_url"] = ts_url
+        if cf_pid:
+            cf_metrics = fetch_curseforge_metrics(cf_pid)
+            cf_dl = cf_metrics.get("downloads", 0)
+            total_all_downloads += cf_dl
+            if cf_metrics.get("downloads_formatted"):
+                mod["downloads"] = cf_metrics["downloads_formatted"]
+            if cf_metrics.get("curseforge_url"):
+                mod["curseforge_url"] = cf_metrics["curseforge_url"]
+        else:
+            pkg_keys = [
+                mod_id.lower(),
+                mod_name.lower(),
+                mod_id.replace("techtonica-", "").replace("bepinex-", "").lower(),
+                mod_name.replace(".", "_").lower()
+            ]
+            matched_metric = None
+            for k in pkg_keys:
+                if k in all_ts_metrics:
+                    matched_metric = all_ts_metrics[k]
+                    break
+
+            if matched_metric:
+                dl_formatted = matched_metric.get("downloads_formatted", "")
+                if dl_formatted:
+                    mod["downloads"] = dl_formatted
+                ts_url = matched_metric.get("thunderstore_url")
+                if ts_url:
+                    mod["thunderstore_url"] = ts_url
 
         slug = mod.get("slug", mod_id)
         mod_doc_path = os.path.join(MODS_DIR, f"{slug}.md")
@@ -538,53 +858,8 @@ def sync_metrics_only():
                 with open(mod_doc_path, "w", encoding="utf-8") as mdf:
                     mdf.write(new_content)
 
-    with open(os.path.join(DATA_DIR, "mods.yml"), "w", encoding="utf-8") as dmf:
-        for mod in processed_mods:
-            dmf.write(f"- id: \"{mod['id']}\"\n")
-            dmf.write(f"  slug: \"{mod['slug']}\"\n")
-            dmf.write(f"  name: \"{mod['name']}\"\n")
-            dmf.write(f"  game: \"{mod['game']}\"\n")
-            dmf.write(f"  category: \"{mod['category']}\"\n")
-            dmf.write(f"  version: \"{mod['version']}\"\n")
-            dmf.write(f"  status: \"{mod.get('status', 'ACTIVE')}\"\n")
-            dmf.write(f"  badge_color: \"{mod.get('badge_color', 'mint')}\"\n")
-            dmf.write(f"  website_url: \"{mod['website_url']}\"\n")
-            if mod.get("nexusmods_url"):
-                dmf.write(f"  nexusmods_url: \"{mod['nexusmods_url']}\"\n")
-            dmf.write(f"  thunderstore_url: \"{mod['thunderstore_url']}\"\n")
-            dmf.write(f"  downloads: \"{mod['downloads']}\"\n")
-            dmf.write(f"  icon: \"{mod['icon']}\"\n")
-            dmf.write(f"  url: \"{mod['url']}\"\n")
-            dmf.write(f"  description: {json.dumps(mod['description'])}\n")
-            if not mod.get("telemetry", True):
-                dmf.write("  telemetry: false\n")
-            if mod.get('dependencies'):
-                dmf.write("  dependencies:\n")
-                for dep in mod['dependencies']:
-                    dmf.write(f"    - \"{dep}\"\n")
-            else:
-                dmf.write("  dependencies: []\n")
-            dmf.write("\n")
-
-    discord_stats = fetch_discord_metrics("5YAJkRFBXt")
-
-    stats_data = {
-        "total_downloads_raw": total_all_downloads,
-        "total_downloads": format_count(total_all_downloads) if total_all_downloads > 0 else "1.0M+",
-        "active_mods": len(processed_mods),
-        "valheim_mods": len([m for m in processed_mods if m.get("category") == "valheim"]),
-        "techtonica_mods": len([m for m in processed_mods if m.get("category") == "techtonica"]),
-        "bepinex_mods": len([m for m in processed_mods if m.get("category") == "bepinex"]),
-        "discord_members": discord_stats["member_count"],
-        "discord_members_raw": discord_stats["member_count_raw"],
-        "discord_members_formatted": f"{discord_stats['member_count_raw']:,}",
-        "discord_online": discord_stats["presence_count"],
-        "discord_invite": discord_stats["invite_url"]
-    }
-
-    with open(os.path.join(DATA_DIR, "stats.yml"), "w", encoding="utf-8") as sf:
-        for k, v in stats_data.items():
-            sf.write(f"{k}: \"{v}\"\n")
+    write_mods_yml(processed_mods)
+    stats_data = write_stats_yml(processed_mods, total_all_downloads)
 
     print(f"\n[METRICS SYNC] Successfully updated {len(processed_mods)} mods! Total Downloads: {stats_data['total_downloads']} | Discord: {stats_data['discord_members']}")
 
@@ -592,7 +867,10 @@ if __name__ == "__main__":
     if "--metrics-only" in sys.argv:
         sync_metrics_only()
     else:
-        has_local_releases = any(os.path.exists(cfg["releases_dir"]) for cfg in GAME_CONFIGS)
+        has_local_releases = (
+            any(os.path.exists(cfg["releases_dir"]) for cfg in GAME_CONFIGS)
+            or any(os.path.exists(cfg["source_dir"]) for cfg in WOW_ADDON_CONFIGS)
+        )
         if has_local_releases:
             sync()
         else:

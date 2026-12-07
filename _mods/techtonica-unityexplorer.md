@@ -12,12 +12,12 @@ website_url: "https://github.com/sinai-dev/UnityExplorer"
 thunderstore_url: "https://thunderstore.io/c/techtonica/p/Vapok/UnityExplorer/"
 downloads: "735"
 icon: "/assets/images/mods/techtonica-unityexplorer/icon.png"
-image: "/assets/images/mods/techtonica-unityexplorer/techtonica-unityexplorer-og.png"
 description: "An in-game UI for exploring, debugging and modifying Unity games."
 dependencies:
   []
 has_changelog: false
 telemetry: true
+image: "/assets/images/mods/techtonica-unityexplorer/techtonica-unityexplorer-og.png"
 ---
 
 # UnityExplorer 

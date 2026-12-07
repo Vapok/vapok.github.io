@@ -1,9 +1,34 @@
-# 2.1.4 - Dependency Updates & Stability
-* Updated internal dependencies for stability.
+# 2.1.10 - Store Packaging & Dependency Alignment
+* **Compatibility**: Updated internal dependencies and store build packaging.
 
 <details>
 <summary><b>2.0 Changelog History (Valheim Release)</b> (<i>click to expand</i>)</summary>
 
+
+
+### 2.1.9 - Valheim 1.0.32 Update & Dependency Alignment
+* **Compatibility**: Updated Jotunn to 2.30.3 and dependencies for Valheim 1.0.32 stability.
+
+### 2.1.8 - Valheim 1.0.30 Update & Starting Kit Fix
+* **Valheim 1.0.30 Support**: Fixed a spawn point search crash caused by a game engine update in Valheim 1.0.30.
+* **Starting Kits**: Fixed an error when granting starting kit items on spawn.
+* **Dependencies**: Updated dependencies for stability.
+### 2.1.7 - Dedicated Server First-Spawn Login Fix
+* **Dedicated Server Login Fix**: Fixed an issue where new characters joining a dedicated server for the first time (or respawning without a bed) would hang indefinitely on the loading screen after the intro cinematic.
+
+### 2.1.6 - Valheim 1.0.21 Update & Starting Kit Fix
+* **Starting Kits**: Fixed a rare error when granting biome starting kit items on spawn.
+* **Documentation**: Added AI transparency audit disclosure to README.
+* **Compatibility**: Updated dependencies for Valheim 1.0.21 and BepInEx 5.4.2360.
+
+
+
+
+### 2.1.5 - Dependency Updates & Valheim 1.0.20 Alignment
+* **Compatibility**: Updated internal dependencies for stability and Valheim 1.0.20 compatibility.
+
+### 2.1.4 - Dependency Updates & Stability
+* Updated internal dependencies for stability.
 
 ### 2.1.3 - Compatibility Stability
 * **Compatibility Stability**: Updated dependencies for third party mod compatibilities.

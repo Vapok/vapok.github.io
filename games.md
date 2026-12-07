@@ -36,10 +36,18 @@ description: "Explore the games Vapok is actively playing, modding, and organizi
     <span class="section-title-tag">[ GAME ROTATION & SPOTLIGHT ]</span>
   </div>
 
+  {% assign all_games = site.data.games %}
+  {% assign active_games = all_games | where: "category", "active" %}
+  {% assign rotation_games = all_games | where: "category", "rotation" %}
+  {% assign inactive_games = all_games | where: "category", "inactive" %}
+
   <div class="filter-bar">
-    <button class="filter-btn active" data-filter="all">[ ALL (11) ]</button>
-    <button class="filter-btn" data-filter="active">[ ⚡ ACTIVELY PLAYING (4) ]</button>
-    <button class="filter-btn" data-filter="rotation">[ 🔄 IN ROTATION (7) ]</button>
+    <button class="filter-btn active" data-filter="all">[ ALL ({{ all_games.size }}) ]</button>
+    <button class="filter-btn" data-filter="active">[ ⚡ ACTIVELY PLAYING ({{ active_games.size }}) ]</button>
+    <button class="filter-btn" data-filter="rotation">[ 🔄 IN ROTATION ({{ rotation_games.size }}) ]</button>
+    {% if inactive_games.size > 0 %}
+      <button class="filter-btn" data-filter="inactive">[ ⏸ INACTIVE ({{ inactive_games.size }}) ]</button>
+    {% endif %}
   </div>
 </div>
 
@@ -99,6 +107,11 @@ description: "Explore the games Vapok is actively playing, modding, and organizi
         {% if game.mods_link %}
           <a href="{{ game.mods_link | relative_url }}" class="cyber-btn">
             [ > VIEW MODS ]
+          </a>
+        {% endif %}
+        {% if game.curseforge_link %}
+          <a href="{{ game.curseforge_link }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-mint">
+            [ > CURSEFORGE ]
           </a>
         {% endif %}
         {% if game.discord_channel %}

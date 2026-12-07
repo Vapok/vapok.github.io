@@ -34,7 +34,7 @@
         {% if mod.downloads and mod.downloads != "" %}
           <tr>
             <td class="meta-label">DOWNLOADS:</td>
-            <td class="meta-val" style="color: var(--ice-blue-bright)">{{ mod.downloads }} (TS)</td>
+            <td class="meta-val" style="color: var(--ice-blue-bright)">{{ mod.downloads }} ({{ mod.downloads_source | default: 'TS' }})</td>
           </tr>
         {% endif %}
         {% if mod.telemetry == false %}
@@ -89,9 +89,14 @@
     <a href="{{ mod.url | relative_url }}" class="cyber-btn">
       [ > VIEW DOSSIER ]
     </a>
-    {% if mod.thunderstore_url %}
+    {% if mod.thunderstore_url and mod.thunderstore_url != "" %}
       <a href="{{ mod.thunderstore_url }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-secondary">
         [ > THUNDERSTORE ]
+      </a>
+    {% endif %}
+    {% if mod.curseforge_url and mod.curseforge_url != "" %}
+      <a href="{{ mod.curseforge_url }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-secondary">
+        [ > CURSEFORGE ]
       </a>
     {% endif %}
     {% if mod.nexusmods_url %}

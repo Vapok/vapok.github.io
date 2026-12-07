@@ -10,6 +10,7 @@ google_analytics: "G-WKCE821DL8"
 author:
   name: Vapok
   github: "https://github.com/Vapok"
+  curseforge: "https://www.curseforge.com/members/vapok/projects"
   nexusmods: "https://www.nexusmods.com/users/139366608" # or appropriate profile
   discord: "https://discord.gg/vapok"
 
@@ -18,6 +19,9 @@ social_links:
   - title: "GitHub"
     url: "https://github.com/Vapok"
     icon: "code"
+  - title: "CurseForge"
+    url: "https://www.curseforge.com/members/vapok/projects"
+    icon: "package"
   - title: "Nexus Mods"
     url: "https://www.nexusmods.com"
     icon: "layers"

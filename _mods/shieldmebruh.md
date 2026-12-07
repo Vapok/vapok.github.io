@@ -5,7 +5,7 @@ slug: "shieldmebruh"
 name: "ShieldMeBruh"
 game: "Valheim"
 category: "valheim"
-version: "v2.1.4"
+version: "v2.1.10"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/ShieldMeBruh"
@@ -13,14 +13,14 @@ nexusmods_url: "https://www.nexusmods.com/valheim/mods/2272"
 thunderstore_url: "https://thunderstore.io/c/valheim/p/Vapok/ShieldMeBruh/"
 downloads: "156.1K+"
 icon: "/assets/images/mods/shieldmebruh/icon.png"
-image: "/assets/images/mods/shieldmebruh/shieldmebruh-og.png"
 description: "A Valheim Quality of Life Mod that will auto equip a selected shield when a one-handed weapon is equipped. I need a shield! Shield me Bruh!"
 dependencies:
-  - "denikson-BepInExPack_Valheim-5.4.2351"
-  - "ValheimModding-Jotunn-2.30.2"
+  - "denikson-BepInExPack_Valheim-5.4.2360"
+  - "ValheimModding-Jotunn-2.30.3"
   - "ValheimModding-YamlDotNet-16.3.1"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/shieldmebruh/shieldmebruh-og.png"
 ---
 
 <div align="center" markdown="1">
@@ -126,6 +126,24 @@ Never get caught in battle with an empty off-hand! **Shield Me Bruh!** is a slee
 * 🤖 **[AI Agent Rules & Invariants](AGENTS.md)**: Guidelines for AI assistants (Cursor, Claude, Copilot, ChatGPT, Gemini).
 * ⚠️ **Integration Policy**: ShieldMeBruh is a self-contained mod without a public API. Do not use reflection or Harmony patches on internal classes.
 * 💡 **Feature Requests**: If you need integration hooks or functionality, open a [Feature Request](https://github.com/Vapok/ShieldMeBruh/issues) or reach out in our [Discord](https://discord.gg/5YAJkRFBXt).
+
+---
+
+## 🤖 AI Disclosure & Transparency Audit
+
+In accordance with mod store's various AI policies, below is the full transparency breakdown for **ShieldMeBruh**:
+
+* **Audit Status**: `VERIFIED HUMAN`
+* **Weighted LLM Score**: `0.0%`
+
+| Category | Evaluated Surface | LLM Score | Status |
+| :--- | :--- | :--- | :--- |
+| **C# Assembly & Logic** | Decompiled C# source (91 files) | `0.0%` | Clean human C# codebase with 0.0% LLM idiom telemetry detected across all substantive author files. |
+| **Package Manifest & Structure** | Manifest, structure & icon (v2.1.10) | `0.0%` | Valid manifest paired with an authentic desktop image-editor screenshot composite storefront icon (CASE A). |
+| **Documentation & Copywriting** | Package documentation (7997 chars) | `0.0%` | Clean human-authored README documentation with standard Markdown formatting. |
+| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | In-package visual media consists exclusively of clean human vector UI overlay PNG resources. |
+
+---
 
 ## 🔒 Anonymous Telemetry, Error Reporting & Privacy
 

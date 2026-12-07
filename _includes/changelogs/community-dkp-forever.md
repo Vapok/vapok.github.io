@@ -1,0 +1,143 @@
+# Changelog
+
+All notable changes to CommunityDKP Forever are listed here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.2.0] - 2026-12-06
+
+Version 1.2.0 adds a roll-based option to Zero Sum, makes ties easier to see, and fixes a few errors when switching modes. Your saved data carries over as it is.
+
+### Added
+
+- **Zero Sum Roll bid method.** Zero Sum now has a third Bid Method, **Roll**, next to Static and Minimum Bid. It works in Guild Mode and in Community Teams.
+  - Players roll using the Roll Settings you already have: `Minimum Roll`, `Maximum Roll = 0` to roll against balance, `%` of DKP, and `Add to Max Roll` so players at zero or below still get a fair range.
+  - The highest eligible roll wins. Only the winner pays, and the cost is the item's preset flat DKP value. That payment goes into the Zero Sum bank to be paid back out.
+  - Losing rolls cost nothing.
+  - If you set a fixed Maximum Roll, DKP Modes shows a short caption reminding you that a fixed maximum ignores DKP balance.
+- **Tied rolls are easy to spot.** When the top roll is tied, the Officer Bidding window and the Raider bid window both highlight it in gold. The auctioneer also gets a one-time chat line about the tie. Only the auctioneer sees that line.
+- **Better `!bid` replies during a roll auction.**
+  - Whispering `!bid` during a roll auction gets a reply telling the player to use `/random`.
+  - Whispering `!bid cancel` gets a reply explaining that rolls cannot be cancelled.
+
+### Fixed
+
+- **Switching modes without a `/reload`.** Moving between Guild Mode and Community Teams, or between Static, Roll and Minimum Bid, now refreshes the Officer Bid Window cleanly. That covers the `Min Bid`, `Max Bid` and `Custom` checkboxes and the `%` label. The Raider Bid Window headers and `Max Bid` controls update too, and so does the roster `Roll` header. None of these throw Lua errors anymore.
+- **Roll Sub Mode tooltip.** The tooltip on the Roll Sub Mode dropdown in DKP Modes now describes what the choices actually do. It used to show the Item Cost Types text by mistake.
+  - **Default** uses the Roll Settings you set below it: Minimum Roll, Maximum Roll, Use Percentage for Rolls and Add to Max Roll.
+  - **Ni Karma** is a legacy preset carried over from classic CommunityDKP. Its `Max Karma to add` value is still saved so older setups keep working, but it does not change how rolls are resolved in this version.
+
+### Upgrade and Mixed-Version Notes
+
+- **Every officer who runs auctions needs v1.2.0.** An officer still on v1.1.x will run Zero Sum Roll as plain Static Zero Sum, which does not do what you expect.
+- **Guild officers: click Broadcast Settings after you change Roll or Zero Sum Roll settings.** That sends the new settings to everyone online in the guild.
+- **Raiders on v1.1.x can still join in** by typing `/random`. They won't see the new windows, but nothing will throw an error.
+
+---
+
+## [1.1.1] - 2026-12-06
+
+Version 1.1.1 is a bug-fix update for Roll Based Bidding. There are no new features and no changes to your saved data. Your existing settings and history carry over as they are.
+
+### Fixed
+
+- **Roll numbers sort correctly.** Rolls are now compared as numbers, not text. Before, a `9` could sort above a `45` or a `100`. The Officer Bidding window, the Raider Bid window, the "new highest roll" chat message and the Loot History roll tooltip all use the right order now.
+- **Only a real new high roll gets announced.** The "new highest roll" message fires only when a roll beats the current top roll.
+- **No errors for players who aren't on the roster.** If someone who isn't on the active DKP roster uses `/random` or clicks **Roll** under percentage-based or balance-based settings (`Max Roll = 0`), they get a clean "name not found" notice. The Lua error is gone.
+- **One roll range everywhere.** The `!dkp` reply, the roll range shown on the roster, the bid windows and the range enforced on `/random` now all come from the same calculation. What the addon tells a player is the range they actually roll in.
+- **Roll range shows up when you switch modes.** Switching into or out of Roll Based Bidding no longer throws a Lua error on the roster roll-range column. You don't need a `/reload` anymore.
+- **Roll Settings validation works.** A fixed range where the minimum is higher than the maximum is now rejected when you Save or Broadcast. A maximum of `0` still means "roll against balance" and stays valid.
+
+> **Heads up for officers:** If you saved a fixed roll range with a minimum above the maximum in 1.1.0, the addon will ask you to fix it the next time you close DKP Modes or click Broadcast Settings. Your saved range keeps working until then, but the addon will not save or broadcast it in its invalid form.
+
+---
+
+## [1.1.0] - 2026-12-05
+
+Version 1.1.0 adds **Community Teams**, a way to run DKP for any group you put together yourself. Guild Mode works the same as before.
+
+### Highlights
+
+- **Community Teams.** Run DKP for a group that doesn't need to be a guild, such as PUGs, cross-guild alliances or a few friends. Create a team, or join one with a Team Code.
+- **Guild and Community Teams side by side.** Folder-style tabs and a Context Bar let you switch between the two. Each keeps its own roster, DKP and history.
+- **Zero Sum payouts outside raids.** A Community Team can pay its Zero Sum bank out to active roster players when nobody is in a raid.
+
+### What's Included
+
+#### Community Teams
+- Guild Mode and Community Teams folder tabs on the main window, so it's always clear which one you're looking at.
+- A Context Bar with a switcher to move between modes and teams.
+- Create a team, or join one by pasting a Team Code. Team Codes start with `CDKP:`, followed by a string of characters, then `@` and a character name.
+- Team roles: Leader, Co-Leader and Master Looter. The Leader appoints Co-Leaders and Master Looters. If one of your own characters is on the roster, the addon offers to promote it.
+- Leadership transfer from the Leader to a Co-Leader.
+- Rename, leave or dissolve a team. Teams you leave, are removed from, or see dissolved stay on your computer as read-only archives.
+- Changes from an officer whose role was removed, and that arrive after the removal, are held for the Leader to approve or discard.
+- Per-player accent colors. Pick a color for your team windows on the Options tab. It's your own setting and isn't sent to teammates.
+- Team messages use raid, party and whisper channels. Guild and Officer chat are never used.
+
+#### Roster, Bidding and Zero Sum
+- Add Player: type a character's full First Last name to add them to a team's roster, either active or on Standby.
+- Players added by name may show as Unknown class at first. The addon fills in the class automatically once it sees the character.
+- Right-click roster actions: Promote to active, Move to standby and Remove from roster.
+- On a new team with no saved cost setting, Second Bidder cost auto-fill now uses the Second Bidder rule by default. With only one bid, it uses that bid.
+- Zero Sum payouts outside raids go to active roster players. Tick **Include Standby** to include Standby players. The addon refuses to pay out to an empty roster, and if you join or leave a raid while the payout window is open, nothing is paid until you click **Distribute DKP** again.
+
+### Important Notes for 1.1.0
+
+- **Find My Team and offline relay are not in 1.1.** Team discovery (Find My Team) and offline peer relay are not included in v1.1 and are planned for a future update.
+- **Leadership transfer.** Hand over leadership only while the new Leader and all officers are online. New Leaders: immediately afterwards, remove officer roles from any of the previous Leader's other characters. Until every officer has synced these changes, a previous Leader using a modified addon could take the team back.
+- **Sync recovery.** Members who fall out of sync can recover by deleting their local archive of the team and rejoining.
+- **Zero Sum Bank payouts.** Pay out a Community Team's Zero Sum bank from one officer. Two officers paying out the same bank can leave duplicate DKP on the roster.
+
+---
+
+## [1.0.0] - Initial Release for World of Warcraft: Forever
+
+This is the first release of CommunityDKP Forever, built for **World of Warcraft: Forever** (client `1.60.1`, Interface `16001`).
+
+It works for small guilds running one 10-, 20- or 40-player raid, and for large guilds running several raid teams under the same guild tag.
+
+### Highlights
+
+- **Roster management for one team or many.** Run a single raid team, or set up several separate raid teams in the same guild, each with its own DKP table. Player specs and roles are picked up automatically, you can keep a standby bench, and DKP balances sync between officers and raiders.
+- **A new dark-and-gold interface.** The main window has 7 tabs: Roster, Adjust DKP, Manage, Options, Loot History, DKP History, and Item Prices. The tabs sit along the side of the window, the Roster shows a class distribution bar graph, and both the Officer and Player bidding windows have been redone.
+- **Raids, zones and world bosses for Forever.** Boss and zone support for the Forever launch raids: The Barrow Deeps (10-player), Hyjal Summit (20-player) and Onyxia's Lair (40-player), plus the world bosses: Azuregos, Lord Kazzak, Prince Thunderaan, and the four Dragons of Nightmare (Emeriss, Lethon, Ysondre and Taerar).
+- **Several loot and bidding modes, including whisper bidding for PUGs.** Choose Minimum Bid Values, Static Item Values, Roll-Based Bidding, or Zero-Sum DKP. Guild members with the addon get a bidding window that pops up on its own. Players without the addon, including PUGs, can still take part by whispering `!bid`, `!dkp` and `!standby`.
+
+### What's Included
+
+#### New UI
+- 7-tab main window with side tabs and a collapsible right-hand panel.
+- Roster columns you can switch between class, spec, role, lifetime gained/spent and addon version.
+- Class distribution graph under the filters.
+- Officer Bidding window with min/max bid, bid timer, live bid list, Award Item and Disenchant buttons.
+- Player Bidding window with quick +1 / +5 / Half / Max buttons, Cancel Bid and Pass.
+- Options are also available from the game's **Options -> AddOns** menu (`/dkp settings`).
+
+#### Raids and World Bosses
+- The Barrow Deeps (8 bosses): Deepscar Matriarch, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow, Amethrax, Del'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow.
+- Hyjal Summit (13 bosses): Bandalar, Ancient of Decay, Time-Lost Battalion, Sylvestris Dusksong, Old Gloomlurker, Gharalis the Abyssal, Kathris the Haunted, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus the Dreambound, The Wild King.
+- Onyxia's Lair: Onyxia.
+- World Bosses (7): Azuregos, Lord Kazzak, Emeriss, Lethon, Ysondre, Taerar, Prince Thunderaan.
+- Optional automatic DKP awards on boss kills.
+
+#### Multiple Teams and Syncing
+- Create and rename raid teams (Guild Leader only).
+- When an officer starts the Raid Timer, everyone in the raid switches to that raid's team.
+- On login, a player who belongs to only one team is put on that team automatically.
+- Officer whitelist to control who can edit and broadcast DKP.
+- "Merge Last 2 Weeks" and "Full Broadcast" options to get everyone caught up.
+
+#### Bidding and Loot
+- Minimum Bid, Static Item Values, Roll-Based and Zero-Sum modes.
+- Default minimum and maximum bid values per gear slot.
+- Whisper commands for players without the addon: `!bid`, `!bid cancel`, `!dkp`, `!standby`.
+- Loot History and DKP History with search, plus right-click edit and delete for officers.
+- Item Prices list showing each item's price and disenchant count.
+
+#### Combat-Safe Syncing
+- Addon messages that would be blocked during a boss encounter are held and sent once the fight ends, so boss kill awards and raid timer ticks aren't lost.
+- Bidding is paused during an active boss encounter and can be run once combat ends.
+
+---
+
+CommunityDKP Forever continues CommunityDKP, which was itself forked from [MonolithDKP](https://www.curseforge.com/wow/addons/monolith-dkp). It has been rebuilt for World of Warcraft: Forever.

@@ -1,12 +1,80 @@
-# 2.3.4 - Developer & AI Integration Standards
+# 2.4.11 - Backpack Transfer & Compatibility Fixes
+* **Third-Party Container Mod Protection**: Fixed an issue where broken listeners left behind by other mods (such as ValheimRAFT / ValheimVehicles) could break backpack item transfers, causing 0-stack ghost items, duplicated items, or Take All stopping early.
+* **Inventory Sync Stability**: Added extra safety checks when syncing backpack items during world load and unload so missing game objects cannot cause errors.
+
+<details>
+<summary><b>2.0 Changelog History (Valheim Release)</b> (<i>click to expand</i>)</summary>
+
+
+
+### 2.4.10 - Store Packaging & Dependency Alignment
+* **Compatibility**: Updated internal dependencies and store build packaging.
+
+### 2.4.9 - Valheim 1.0.32 Update & Stability Fixes
+* **Inventory Sync & Quick-Transfer Fixes**: Fixed errors that could happen when syncing backpack items during world load, checking backpack effects, or quick-transferring items while closing a container.
+* **Compatibility**: Updated Jotunn to 2.30.3 and dependencies for Valheim 1.0.32 stability.
+
+### 2.4.8 - Backpack Item Discovery & Valheim 1.0.30 Update
+* **Recipe, Trophy & Build Piece Discovery**: Items and trophies that go directly into your equipped backpack (through auto-store, inventory overflow, crafting output, or moving from a chest) now automatically unlock recipes, register trophies, count toward achievements, and unlock new building pieces even if your Hammer is stored inside your backpack.
+* **Compatibility**: Updated dependencies for Valheim 1.0.30.
+### 2.4.7 - Valheim 1.0.21 Update & Stability Fixes
+* **Model Style Fallback**: Backpacks now automatically fall back to their Modern or Classic model when the selected Model Style is not available for that bag (fixing Ashlands and Deep North packs failing to load when set to Classic).
+* **Chest & Backpack Tabs**: Improved compatibility with third-party inventory mods when switching between chest and backpack tabs.
+* **Tooltips & Quick Transfer**: Fixed rare errors when hovering over backpacks or right-clicking items between containers.
+* **Documentation**: Added AI transparency audit disclosure to README.
+* **Compatibility**: Updated dependencies for Valheim 1.0.21 and BepInEx 5.4.2360.
+
+
+### 2.4.6 - Crafting Performance & UI Optimization
+* **Crafting Station Performance**: Fixed a severe stutter when opening crafting stations with a backpack equipped. Material requirement checks are now hundreds of times faster and no longer cause frame hitching, especially in bases with many nearby storage containers.
+* **Streamlined Station Opening**: Opening a crafting station with a backpack equipped now sets up the crafting panel and backpack container in a single pass instead of reloading the menu twice.
+* **Stability Fixes**: Fixed a crash when unbinding the quick-drop hotkey, fixed an error on dedicated servers when stacking items, and added safeguards for status effect loading and custom translations.
+* **Dependencies**: Updated internal dependencies for stability.
+
+### 2.4.5 - Dynamic Portal Restrictions & Inter-Mod Compatibility
+* **Dynamic Portal Restrictions**: Backpacks now dynamically update their teleportability status based on their contents. Carrying untraversable items (such as metals and ores) inside a backpack now marks the backpack as non-teleportable.
+* **Third-Party Portal Mod Compatibility**: Fully respects custom teleportation rules from third-party mods (such as PortalRules, ProperPortals, and BossGatedPortals). If an installed mod allows specific metals through portals, backpacks carrying those items will be allowed through as well.
+* **Visual Portal Ban Indicator**: Carrying restricted items inside a backpack now displays the native red portal restriction icon over the backpack slot in your inventory.
+
+### 2.4.4 - Custom Texture Packs, Visual Overhauls & Controller Fixes
+* **Custom Texture Pack Support**: Added built-in support for selectable texture packs! Players can now choose between Native textures and any installed companion texture packs (such as the new official **Adventure Backpacks HD** pack) under each backpack's settings.
+* **Official HD Texture Pack**: Introduced **Adventure Backpacks HD**, a companion mod featuring 2K upscaled textures for all backpacks and serving as an open-source example for community artists.
+* **Texture Pack Creator Guide**: Added an easy step-by-step guide and template project in `Docs/CREATING_TEXTURE_PACKS.md` for creators who want to build their own visual packs.
+* **Developer API Overhaul**: Added new methods and strongly-typed backpack helpers to `ABAPI` and the drop-in `ABAPIClient` for registering custom visual bundles.
+* **Controller Navigation Fix**: Fixed a crash when using gamepad right-stick controls on recent game updates.
+* **Dependencies**: Updated internal dependencies for stability.
+
+### 2.4.3 - API Patcher Resolution & Mod Interop
+* **API Patcher Compatibility**: Resolved an issue in the internal API patcher where downstream mods embedding the developer API stub could encounter an error during startup.
+* **Downstream Mod Interoperability**: Ensured smooth API linking for companion mods that integrate with Adventure Backpacks.
+
+### 2.4.2 - 35-Language Translation Updates & Container UI Guard
+* **Complete 35-Language Translations**: Fully translated and updated all 35 Valheim-supported language files with names and descriptions for the new Ashlands (Cinderward Pack) and Deep North (Frostbound Haversack) backpacks.
+* **Compatibility Translations**: Added missing translations for the Spectral Shroud backpack across all remaining language files.
+* **Container Header Safety**: Added defensive checks when localizing container and backpack header titles to protect against rare interface errors.
+
+### 2.4.1 - Container Interaction & Companion Mod Fixes
+* **Container Transfer Fix**: Fixed an issue where shift-clicking an equipped backpack while interacting with a full external container or companion NPC (such as Vikings for Hire) could cause the backpack to be dropped and emptied onto the ground.
+* **Container Tabs Stability**: Added safety checks when switching tabs or closing external containers to prevent errors if a container is missing or destroyed.
+
+### 2.4.0 - Ashlands & Deep North Backpacks, Model Overhaul & Valheim 1.0.20 Alignment
+* **New Backpacks**: Added the **Cinderward Pack** (Ashlands / Heat Resistance against extreme lava heat and boiling water) and **Frostbound Haversack** (Deep North / Frost Resistance and Second Wind).
+* **Modern & Classic Visual Models**: Overhauled 3D visual models and textures across all backpacks. Added a client setting for each backpack to freely choose between **Modern** and **Classic** models (requires game restart).
+* **Special Thanks**: Huge thanks to **BaalEvan** for contributing the updated 3D backpack models and collaborating on the Ashlands and Deep North packs!
+* **Lox Backpack Frost Resistance**: Restored Frost Resistance to Level 1 by default so crafting the Plains Backpack from a Lox Cape no longer removes your mountain frost protection.
+* **Tooltips & Upgrades**: Backpack tooltips now clearly show damage resistances (like Frost Resistance) under armor matching vanilla capes. Upgrading backpacks now properly refreshes active status effects immediately.
+* **Developer API**: Added `WouldStorePickup` query methods to `ABAPI` and `ABAPIClient` allowing external mods (like item magnets) to check whether ground items will be stored in an equipped backpack without modifying inventory state.
+* **Controller Support**: Added full game controller navigation, debounced stick stepping, and focus management to the startup mod overview window.
+* **Compatibility**: Resolved a conflict with custom tool mods that could cause errors and respawn issues when equipping tools.
+* **Dependencies**: Updated dependencies for stability and Valheim 1.0.20 compatibility.
+
+
+### 2.3.4 - Developer & AI Integration Standards
 * **Developer & AI Agent Guidelines**:
   * Added comprehensive AI agent integration standards, guidelines, and core domain invariants to the repository (`AGENTS.md`, `.cursorrules`, `copilot-instructions.md`, `llms.txt`).
 
 * **Sidecar XML Documentation Packaging**:
   * Enabled XML documentation file generation for release builds, shipping `AdventureBackpacks.xml` sidecar with the mod DLL so decompilers and developer IDEs automatically render full tooltips and API usage warnings.
-
-<details>
-<summary><b>2.0 Changelog History (Valheim Release)</b> (<i>click to expand</i>)</summary>
 
 ### 2.3.3 - Armor Stand & Item Stand Mod Compatibility
 * **Armor Stand & Item Stand Protection**:

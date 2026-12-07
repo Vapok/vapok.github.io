@@ -5,7 +5,7 @@ slug: "dooropenerbruh"
 name: "DoorOpenerBruh"
 game: "Valheim"
 category: "valheim"
-version: "v2.0.11"
+version: "v2.0.16"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/DoorOpenerBruh"
@@ -13,14 +13,14 @@ nexusmods_url: "https://www.nexusmods.com/valheim/mods/2506"
 thunderstore_url: "https://thunderstore.io/c/valheim/p/Vapok/DoorOpenerBruh/"
 downloads: "16.6K+"
 icon: "/assets/images/mods/dooropenerbruh/icon.png"
-image: "/assets/images/mods/dooropenerbruh/dooropenerbruh-og.png"
 description: "An automatic door and gate opener/closer for Valheim."
 dependencies:
-  - "denikson-BepInExPack_Valheim-5.4.2351"
-  - "ValheimModding-Jotunn-2.30.2"
+  - "denikson-BepInExPack_Valheim-5.4.2360"
+  - "ValheimModding-Jotunn-2.30.3"
   - "ValheimModding-YamlDotNet-16.3.1"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/dooropenerbruh/dooropenerbruh-og.png"
 ---
 
 <div align="center" markdown="1">
@@ -143,6 +143,24 @@ Fine-tune global toggles and per-door behavior in the in-game [BepInEx Configura
 * 🤖 **[AI Agent Rules & Invariants](AGENTS.md)**: Guidelines for AI assistants (Cursor, Claude, Copilot, ChatGPT, Gemini).
 * ⚠️ **Integration Policy**: DoorOpenerBruh is a self-contained mod without a public API. Do not use reflection or Harmony patches on internal classes.
 * 💡 **Feature Requests**: If you need integration hooks or functionality, open a [Feature Request](https://github.com/Vapok/DoorOpenerBruh/issues) or reach out in our [Discord](https://discord.gg/5YAJkRFBXt).
+
+---
+
+## 🤖 AI Disclosure & Transparency Audit
+
+In accordance with mod store's various AI policies, below is the full transparency breakdown for **DoorOpenerBruh**:
+
+* **Audit Status**: `AI ASSISTED`
+* **Weighted LLM Score**: `18.9%`
+
+| Category | Evaluated Surface | LLM Score | Status |
+| :--- | :--- | :--- | :--- |
+| **C# Assembly & Logic** | Decompiled C# source (122 files) | `9.7%` | C# codebase is predominantly authentic human authoring with lightweight LLM-assisted boilerplate identified in 2 of 10 substantive author files (9.7% of total lines). |
+| **Package Manifest & Structure** | Manifest, structure & icon (v2.0.13) | `0.0%` | Manifest and package structure are clean and human-authored, and the storefront icon is an authentic desktop image-editor brand logo containing snagit/editor metadata chunks. |
+| **Documentation & Copywriting** | Package documentation (7697 chars) | `75.0%` | README features highly polished LLM-assisted copywriting with structured Markdown tables, centered badge layouts, and standardized feature breakdown formatting. |
+| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | Package contains zero in-mod UnityFS AssetBundles, zero embedded PNG/audio resources, and zero procedural asset generation. |
+
+---
 
 ## 🔒 Anonymous Telemetry, Error Reporting & Privacy
 

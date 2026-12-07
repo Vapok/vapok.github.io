@@ -1,10 +1,35 @@
-# 2.1.4 - Startup Screen Stability & Dependency Updates
-* Fixed an issue where the game startup screen could cause errors or fail to show under certain mod loading conditions.
-* Updated internal dependencies for stability.
+# 2.1.10 - Marked Shield Persistence & Upgrade Fixes
+* **Marked Shield Persistence**: Fixed an issue where moving items inside chests or other containers could clear the mark on your selected shield.
+* **Inventory Sorting & Tombstone Recovery**: Your marked shield now keeps its mark when sorting your inventory, swapping slots, or picking up items from a tombstone in a different slot order.
+* **Crafting Station Upgrades**: Upgrading your marked shield or excluded one-handed weapons at a crafting station now keeps their marks instead of clearing them.
 
 <details>
 <summary><b>2.0 Changelog History (Valheim Release)</b> (<i>click to expand</i>)</summary>
 
+### 2.1.9 - Store Packaging & Dependency Alignment
+* **Compatibility**: Updated internal dependencies and store build packaging.
+
+
+
+### 2.1.8 - Valheim 1.0.32 Update & Dependency Alignment
+* **Compatibility**: Updated Jotunn to 2.30.3 and dependencies for Valheim 1.0.32 stability.
+
+### 2.1.7 - Valheim 1.0.30 Update & Dependency Alignment
+* **Compatibility**: Updated dependencies for Valheim 1.0.30 stability.
+### 2.1.6 - Valheim 1.0.21 Update & Auto-Shield Fixes
+* **Auto-Shield Stability**: Fixed rare errors when equipping or unequipping weapons with custom inventory UI mods.
+* **Documentation**: Added AI transparency audit disclosure to README.
+* **Compatibility**: Updated dependencies for Valheim 1.0.21 and BepInEx 5.4.2360.
+
+
+
+
+### 2.1.5 - Dependency Updates & Valheim 1.0.20 Alignment
+* **Compatibility**: Updated internal dependencies for stability and Valheim 1.0.20 compatibility.
+
+### 2.1.4 - Startup Screen Stability & Dependency Updates
+* Fixed an issue where the game startup screen could cause errors or fail to show under certain mod loading conditions.
+* Updated internal dependencies for stability.
 
 ### 2.1.3 - Compatibility Stability
 * **Compatibility Stability**: Updated dependencies for third party mod compatibilities.
@@ -64,25 +89,6 @@
 * Updated codebase for Valheim 1.0.
 * Adjusted shield marking mechanics: marking a new shield while holding a one-handed weapon now instantly auto-equips the newly marked shield.
 * Added visual icon badges on marked shields in player inventory.
-
-</details>
-
-<details>
-<summary><b>1.0 Changelog History (Valheim Early Access)</b> (<i>click to expand</i>)</summary>
-
-### 1.1.2 - Dependency Maintenance
-* Updated all dependencies to latest versions.
-
-### 1.1.1 - Dedicated Server Config Syncing Fix
-* Resolved an issue preventing dedicated servers from properly enforcing configuration settings on connected clients.
-* Added graceful dependency handling and notifications.
-
-### 1.1.0 - Valheim 0.221.4 & Unity Engine Updates
-* Updated for Valheim 0.221.4 and Unity runtime adjustments.
-
-### 1.0.0 - Initial Release of Shield Me Bruh!
-* Initial release of automatic shield pairing and auto-equipping when wielding one-handed weapons.
-* Implemented middle-click shield marking in player inventory.
 
 </details>
 

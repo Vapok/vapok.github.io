@@ -45,7 +45,7 @@ layout: default
         {% if page.downloads and page.downloads != "" %}
           <div class="spec-pill">
             <span class="spec-k">DOWNLOADS:</span>
-            <span class="spec-v" style="color: var(--ice-blue-bright)">{{ page.downloads }} (TS)</span>
+            <span class="spec-v" style="color: var(--ice-blue-bright)">{{ page.downloads }} ({{ page.downloads_source | default: 'TS' }})</span>
           </div>
         {% endif %}
         {% if page.telemetry == false %}
@@ -90,9 +90,19 @@ layout: default
       {% endif %}
 
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem;">
-        {% if page.thunderstore_url %}
+        {% if page.thunderstore_url and page.thunderstore_url != "" %}
           <a href="{{ page.thunderstore_url }}" target="_blank" rel="noopener noreferrer" class="cyber-btn">
             [ > THUNDERSTORE ]
+          </a>
+        {% endif %}
+        {% if page.curseforge_url and page.curseforge_url != "" %}
+          <a href="{{ page.curseforge_url }}" target="_blank" rel="noopener noreferrer" class="cyber-btn">
+            [ > CURSEFORGE ]
+          </a>
+        {% endif %}
+        {% if page.wiki_url and page.wiki_url != "" %}
+          <a href="{{ page.wiki_url }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-mint">
+            [ 📖 WIKI &amp; GUIDES ]
           </a>
         {% endif %}
         {% if page.nexusmods_url %}

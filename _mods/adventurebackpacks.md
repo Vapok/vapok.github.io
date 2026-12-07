@@ -5,7 +5,7 @@ slug: "adventurebackpacks"
 name: "AdventureBackpacks"
 game: "Valheim"
 category: "valheim"
-version: "v2.3.4"
+version: "v2.4.11"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/AdventureBackpacks"
@@ -15,8 +15,8 @@ downloads: "1.3M+"
 icon: "/assets/images/mods/adventurebackpacks/icon.png"
 description: "A Valheim Mod to add a catalogue of Adventuring Backpacks to the Game. These packs will grow and become more useful as the game progresses."
 dependencies:
-  - "denikson-BepInExPack_Valheim-5.4.2351"
-  - "ValheimModding-Jotunn-2.30.2"
+  - "denikson-BepInExPack_Valheim-5.4.2360"
+  - "ValheimModding-Jotunn-2.30.3"
   - "ValheimModding-YamlDotNet-16.3.1"
 has_changelog: true
 telemetry: true
@@ -88,15 +88,38 @@ Starting as a wee Viking rummaging through the tranquil fields of the Meadows, y
 | **Arctic Sherpa Pack** | ❄️ Mountain | *An insulated Mountain pack fit for freezing treks; grants **Frost & Cold Resistance**.* |
 | **Lox Hide Knappsack** | 🌾 Plains | *A massive Plains pack made from thick, durable lox hide with high carry capacity.* |
 | **Explorers Wisppack** | 🌫️ Mistlands | *A mystical backpack with a Box of Holding, built-in **Demister / Wisplight**, and **Slow Fall**.* |
-| **Cinderward Pack** | 🔥 Ashlands | *Forged with Flametal ribs and charred bone; grants **Frost/Cold Immunity**, **Heat & Fire Resistance**, and reduces attack & block stamina costs.* |
-| **Frostbound Haversack** | 🧊 Deep North | *Moose hide over a frost core; grants **Frost/Cold Immunity**, tool/attack/run stamina reductions, and the **Second Wind** adrenaline surge.* |
+| **Cinderward Pack** | 🔥 Ashlands | *Forged with flametal ribs and charred bone; grants **Heat Resistance** against lava heat and boiling water.* |
+| **Frostbound Haversack** | 🧊 Deep North | *Moose hide over a frost core; grants **Frost Resistance** and **Second Wind**.* |
 | **Legacy Packs** | ⚔️ Legacy | *Original Iron and Silver backpacks preserved for existing world saves.* |
 
+---
+
+## 🎨 Modern & Classic Model Styles
+
+Each backpack (Meadows through Mistlands) can be configured independently to use either modern or classic visuals:
+
+| Style | Description |
+| :--- | :--- |
+| **Modern** *(Default)* | Reworked 3D models with higher detail and updated texturing. |
+| **Classic** | Original mod models preserved for players who prefer the classic look. |
+
 <blockquote style="background-color: rgba(56, 139, 253, 0.08); border-left: 4px solid #388bfd; padding: 12px 16px; margin: 16px 0; border-radius: 4px;">
-  <p style="margin: 0 0 6px 0;">🎨 <strong>Dual-Era Visuals: Modern vs. Classic Models</strong></p>
-  <p style="margin: 0 0 6px 0;">All backpacks feature high-detail <strong>Modern</strong> 3D models and HD icons authored by <strong>BaalEvan</strong>, alongside the nostalgic original <strong>Classic</strong> visuals. Players can configure model styles individually per backpack under <code>[Backpack: &lt;ItemName&gt;]</code> via <code>Model Style = Modern</code> or <code>Classic</code> in <code>com.vapok.adventurebackpacks.cfg</code> (requires a game restart to reload asset bundles).</p>
-  <p style="margin: 0;">Explore full recipe breakdowns, 3D model previews, and drop tables in the <a href="/mods/adventurebackpacks/recipes/">Book of Knowledge &rarr;</a></p>
+  <p style="margin: 0;">💡 <strong>Game Restart Required:</strong> Model style is an unsynced client setting configured per backpack under each bag's section in <code>vapok.mods.adventurebackpacks.cfg</code> (or via the in-game Configuration Manager). Because AssetBundles are loaded at startup, changing <strong>Model Style</strong> requires a game restart for the selected model assets to load.</p>
 </blockquote>
+
+---
+
+## 🖌️ Custom Texture Pack Support
+
+Adventure Backpacks includes built-in support for selectable texture and visual packs. Community texture creators and mod developers can create standalone companion mods that supply custom visual models and textures for any or all backpacks without modifying the base mod.
+
+* **Per-Backpack Configuration**: Players can select their active texture pack independently for each backpack tier under `Backpack: <Backpack Name>` -> `Texture Pack` in `vapok.mods.adventurebackpacks.cfg` or via the in-game Configuration Manager.
+* **Modern & Classic Compatibility**: Visual packs can provide overrides for Modern models, Classic models, or both.
+* **Official HD Reference Mod**: We provide **Adventure Backpacks HD**, an official standalone texture pack companion mod that delivers 2K upscaled textures and serves as the open-source reference implementation:
+  * 📦 **[Adventure Backpacks HD on Thunderstore](https://thunderstore.io/c/valheim/p/Vapok/AdventureBackpacks_HD/)**
+  * 📦 **[Adventure Backpacks HD on Nexus Mods](https://www.nexusmods.com/valheim/mods/2204?tab=files)** *(Optional Files)*
+  * 💻 **[Source Code & Reference Project](https://github.com/Vapok/AdventureBackpacks/tree/main/AdventureBackpacks.HD)**
+* **Creator Guide**: For artists and modders interested in building texture packs, see the step-by-step **[Creating Texture Packs Guide](Docs/CREATING_TEXTURE_PACKS.md)**.
 
 ---
 
@@ -145,16 +168,16 @@ Starting as a wee Viking rummaging through the tranquil fields of the Meadows, y
 * 💪 **Carry Weight Modification**: Increases base carrying capacity per upgrade level.
 * ⚖️ **Weight Reduction Multiplier**: Configures how much weight items inside the backpack contribute *(0% = weightless contents; 100% = normal weight)*.
 * 🏃 **Speed Modifiers**: Configurable movement speed adjustments per tier that improve as packs are upgraded.
-* ❄️ **Frost & Cold Resistance**: Keeps you warm in freezing Mountain, Ashlands, and Deep North biomes.
+* ❄️ **Frost & Cold Resistance**: Keeps you warm in freezing Mountain biomes.
 * 🌧️ **Waterproof**: Prevents the "Wet" debuff in rain and swamp water.
-* 🔥 **Heat & Fire Resistance**: Endures extreme volcanic temperatures and grants fire resistance in the Ashlands.
-* ⚡ **Second Wind (Adrenaline Surge)**: Restores critical stamina with an instant surge when adrenaline reaches max in the Deep North.
 * 🦹 **Troll Armor Set Synergy**: Integrates into the Sneak set bonus when wearing Troll Leather gear.
 * 🪶 **Slow Fall / Feather Fall**: Eliminates fatal fall damage when leaping from mountain peaks.
 * 💡 **Demister (Wisplight)**:
   * Clears mist in the Mistlands.
   * Configurable toggle keybind (default <kbd>L</kbd>).
   * Includes smart biome logic to automatically stow the light outside the Mistlands.
+* 🔥 **Heat Resistance**: Protects against extreme Ashlands lava heat and delays boiling water damage.
+* 🌬️ **Second Wind**: Deep North protection that triggers a restorative adrenaline surge when health drops critically low.
 
 ---
 
@@ -167,6 +190,7 @@ Adventure Backpacks provides two integration pathways for third-party mod develo
 
 ### Developer Guides & Resources:
 * 🛠️ **[API Integration Guide](https://github.com/Vapok/AdventureBackpacks/blob/main/Docs/API_INTEGRATION.md)** — Step-by-step walkthrough for configuring both integration options.
+* 🖌️ **[Creating Texture Packs Guide](https://github.com/Vapok/AdventureBackpacks/blob/main/Docs/CREATING_TEXTURE_PACKS.md)** — Step-by-step guide for creating standalone texture packs.
 * 📖 **[ABAPI Class Reference](https://github.com/Vapok/AdventureBackpacks/blob/main/Docs/AdventureBackpacksAPI.md)** — Detailed documentation for all classes, methods, and parameters.
 * 💾 **[Download AdventureBackpacksAPI.dll](https://github.com/Vapok/AdventureBackpacks/releases)** — Standalone API assembly archives.
 
@@ -241,10 +265,28 @@ Adventure Backpacks includes localization support for all 35 languages supported
 Looking to integrate your mod with Adventure Backpacks or build compatibility?
 
 * 📖 **[Integration Guide & API Reference](Docs/API_INTEGRATION.md)**: Full walkthrough for connecting your mod.
+* 🖌️ **[Creating Texture Packs](Docs/CREATING_TEXTURE_PACKS.md)**: Guide for creating standalone visual/texture packs for Adventure Backpacks.
+* 🖼️ **[Adventure Backpacks HD Reference](AdventureBackpacks.HD/)**: Open-source reference mod implementation for texture packs.
 * 🤖 **[AI Agent Rules & Invariants](AGENTS.md)**: Mandatory guidelines for AI assistants (Cursor, Claude, Copilot, ChatGPT, Gemini).
 * 📦 **[Zero-Dependency Client Wrapper](Docs/ABAPI_Client.cs)**: Drop-in C# file (`ABAPIClient`) to safely integrate with zero external DLL dependencies.
 * ⚠️ **Core Invariant**: Exactly **one** backpack may be equipped per player. Do not use reflection or Harmony patches on internal classes; always use the public API.
 * 💡 **Need New API Features?**: Open a [Feature Request](https://github.com/Vapok/AdventureBackpacks/issues/new?template=feature_request.md) or discuss it in our [Discord](https://discord.gg/5YAJkRFBXt).
+
+---
+
+## 🤖 AI Disclosure & Transparency Audit
+
+In accordance with mod store's various AI policies, below is the full transparency breakdown for **AdventureBackpacks**:
+
+* **Audit Status**: `AI ASSISTED`
+* **Weighted LLM Score**: `27.0%`
+
+| Category | Evaluated Surface | LLM Score | Status |
+| :--- | :--- | :--- | :--- |
+| **C# Assembly & Logic** | Decompiled C# source (149 files) | `25.0%` | Forensic evaluation reveals that approximately 22.4% of the C# codebase across 6 substantive files contains structured LLM idioms and helper patterns, while core architecture and patching logic remain author-driven. |
+| **Package Manifest & Structure** | Manifest, structure & icon (v2.4.7) | `0.0%` | Storefront package features a human manifest.json and an authentic desktop image-editor composite icon.png containing standard DPI/metadata chunks (CASE A). |
+| **Documentation & Copywriting** | Package documentation (20146 chars) | `85.0%` | Documentation relies on extensive LLM-structured Markdown, including emoji section headers, detailed feature comparison tables, and polished styling. |
+| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | In-package Unity assets consist entirely of authentic traditional Valheim-style 3D backpack models and standard PBR textures ranging from 8x8 to 128x128 resolution. |
 
 ---
 
@@ -259,6 +301,13 @@ Adventure Backpacks includes lightweight, privacy-first telemetry and error repo
   * **Data Disclaimers**: Hover over any toggle in the startup modal for interactive tooltip disclaimers detailing exactly what data is transmitted.
 * **In-Game & Online Privacy Policy**: The full privacy policy can be viewed directly in-game by clicking **`[ PRIVACY POLICY ]`** on the startup splash modal, or online at [vapok.io/privacy-policy](https://vapok.io/privacy-policy/).
 * **Configuration Files**: Settings can be managed in-game via the startup modal, through the BepInEx Configuration Manager, or under `[Local Config]` in `BepInEx/config/vapok.mods.adventurebackpacks.cfg`.
+
+---
+
+## 👥 Credits & Special Thanks
+
+* **Vapok**: Mod design, architecture, systems engineering, and maintenance.
+* **BaalEvan**: A huge thank you and special credit for contributing the reworked visual models and textures across the backpack updates, as well as collaborating on the design and creation of the Ashlands (Cinderward Pack) and Deep North (Frostbound Haversack) backpacks.
 
 ---
 

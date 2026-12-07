@@ -12,12 +12,12 @@ website_url: "https://github.com/BepInEx/BepInEx.ConfigurationManager"
 thunderstore_url: "https://thunderstore.io/c/techtonica/p/Vapok/Official_BepInEx_ConfigurationManager/"
 downloads: "1.3K+"
 icon: "/assets/images/mods/techtonica-official-bepinex-configurationmanager/icon.png"
-image: "/assets/images/mods/techtonica-official-bepinex-configurationmanager/techtonica-official-bepinex-configurationmanager-og.png"
 description: "Mod to assist with configuration of BepInEx mods"
 dependencies:
   - "BepInEx-BepInExPack-5.4.2100"
 has_changelog: false
 telemetry: true
+image: "/assets/images/mods/techtonica-official-bepinex-configurationmanager/techtonica-official-bepinex-configurationmanager-og.png"
 ---
 
 - `Warning: At least BepInEx v5.4.20 is required as of v17.1!`

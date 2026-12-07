@@ -5,7 +5,7 @@ slug: "nofogbruh"
 name: "NoFogBruh"
 game: "Valheim"
 category: "valheim"
-version: "v2.1.3"
+version: "v2.1.8"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/NoFogBruh"
@@ -13,14 +13,14 @@ nexusmods_url: "https://www.nexusmods.com/valheim/mods/2285"
 thunderstore_url: "https://thunderstore.io/c/valheim/p/Vapok/NoFogBruh/"
 downloads: "74.2K+"
 icon: "/assets/images/mods/nofogbruh/icon.png"
-image: "/assets/images/mods/nofogbruh/nofogbruh-og.png"
 description: "A Valheim Mod that Removes Fog from the Game.  No Fog Bruh!"
 dependencies:
-  - "denikson-BepInExPack_Valheim-5.4.2351"
-  - "ValheimModding-Jotunn-2.30.2"
+  - "denikson-BepInExPack_Valheim-5.4.2360"
+  - "ValheimModding-Jotunn-2.30.3"
   - "ValheimModding-YamlDotNet-16.3.1"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/nofogbruh/nofogbruh-og.png"
 ---
 
 <div align="center" markdown="1">
@@ -146,6 +146,24 @@ All weather toggles update in real time—disabling an active weather event imme
 * 🤖 **[AI Agent Rules & Invariants](AGENTS.md)**: Guidelines for AI assistants (Cursor, Claude, Copilot, ChatGPT, Gemini).
 * ⚠️ **Integration Policy**: NoFogBruh is a self-contained mod without a public API. Do not use reflection or Harmony patches on internal classes.
 * 💡 **Feature Requests**: If you need integration hooks or functionality, open a [Feature Request](https://github.com/Vapok/NoFogBruh/issues) or reach out in our [Discord](https://discord.gg/5YAJkRFBXt).
+
+---
+
+## 🤖 AI Disclosure & Transparency Audit
+
+In accordance with mod store's various AI policies, below is the full transparency breakdown for **NoFogBruh**:
+
+* **Audit Status**: `AI ASSISTED`
+* **Weighted LLM Score**: `21.7%`
+
+| Category | Evaluated Surface | LLM Score | Status |
+| :--- | :--- | :--- | :--- |
+| **C# Assembly & Logic** | Decompiled C# source (85 files) | `31.7%` | C# codebase shows AI assistance across 31.7% of substantive code lines (1/4 files, specifically cached shader property IDs and optimized environment reflection in DisableFogComponent.cs). |
+| **Package Manifest & Structure** | Manifest, structure & icon (v2.1.5) | `0.0%` | Manifest and package icon are completely authentic; icon.png is a clean desktop image-editor graphic composite with standard 8192-byte editor IDAT chunk structures. |
+| **Documentation & Copywriting** | Package documentation (7803 chars) | `45.0%` | README.md features structured Markdown layout, emoji section headers, alignment blocks, and feature matrices drafted with LLM documentation assistance. |
+| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | Mod package is a code-only mod containing zero in-package UnityFS AssetBundles, embedded PNG textures, or audio assets. |
+
+---
 
 ## 🔒 Anonymous Telemetry, Error Reporting & Privacy
 

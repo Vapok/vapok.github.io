@@ -684,7 +684,7 @@ function initFeaturedSpotlight() {
     if (mainImg && imgUrl) {
       mainImg.style.opacity = '0.3';
       mainImg.src = imgUrl;
-      mainImg.alt = title || 'BepInEx.ConfigDrawers Screenshot';
+      mainImg.alt = title || 'Featured Mod Screenshot';
       mainImg.onload = () => {
         mainImg.style.opacity = '1';
       };
@@ -1131,11 +1131,21 @@ function initBootloaderAndCli() {
       id: 'mods',
       path: '/mods/ (Module Repository)',
       url: '/mods/',
-      desc: '17 Valheim, Techtonica & BepInEx mod dossiers',
+      desc: '23 WoW: Forever, Valheim, Techtonica & BepInEx dossiers',
       children: [
         {
+          id: 'wow-addons',
+          path: 'WoW: Forever Addons (2 releases)',
+          url: '/mods/',
+          desc: 'World of Warcraft: Forever addons on CurseForge',
+          children: [
+            { id: 'm-cdkp', path: 'CommunityDKP Forever', url: '/mods/community-dkp-forever/', desc: 'Guild & Community Teams DKP management & Zero Sum Roll bidding' },
+            { id: 'm-qlh', path: 'QuestLogHelper', url: '/mods/questloghelper/', desc: 'Bulk quest tracking, difficulty filters & safe Abandon All utility' }
+          ]
+        },
+        {
           id: 'valheim-mods',
-          path: 'Valheim Mods (11 releases)',
+          path: 'Valheim Mods (15 releases)',
           url: '/mods/',
           desc: 'Valheim gameplay, QoL & expansion mods',
           children: [
@@ -1149,15 +1159,19 @@ function initBootloaderAndCli() {
                 { id: 'm-advbp-recipes', path: '📖 Book of Knowledge', url: '/mods/adventurebackpacks/recipes/', desc: 'Default recipes, upgrade tiers, biome perks & creature drops' }
               ]
             },
+            { id: 'm-advbphd', path: 'AdventureBackpacks_HD', url: '/mods/adventurebackpacks-hd/', desc: 'High-definition 2K texture companion pack for AdventureBackpacks' },
             { id: 'm-autofeed', path: 'AutoFeedRedux', url: '/mods/autofeedredux/', desc: 'Automated container feeding for tamed animals' },
+            { id: 'm-baitme', path: 'BaitMeBruh', url: '/mods/baitmebruh/', desc: 'Overhauled fishing mechanics, rods, bait & culinary suite' },
             { id: 'm-bettersleep', path: 'BetterSleepBruh!', url: '/mods/bettersleepbruh/', desc: 'Multiplayer sleeping percentage & wake controls' },
             { id: 'm-console', path: 'ConsoleBuddy', url: '/mods/consolebuddy/', desc: 'Command console enhancements & autocompletion' },
             { id: 'm-dooropener', path: 'DoorOpenerBruh!', url: '/mods/dooropenerbruh/', desc: 'Automated proximity opening and closing for doors' },
             { id: 'm-fastitem', path: 'FastItemTransfer', url: '/mods/fastitemtransfer/', desc: '1-click quick inventory sorting & transfer' },
             { id: 'm-nofog', path: 'NoFogBruh!', url: '/mods/nofogbruh/', desc: 'Clear vision by removing ambient fog' },
             { id: 'm-randomspawn', path: 'RandomSpawnPointBruh!', url: '/mods/randomspawnpointbruh/', desc: 'Procedural bed and world spawn locations' },
+            { id: 'm-saveyourluck', path: 'SaveYourLuckBruh', url: '/mods/saveyourluckbruh/', desc: 'Persistent drop equity & bad-luck protection across sessions' },
             { id: 'm-shieldme', path: 'ShieldMeBruh!', url: '/mods/shieldmebruh/', desc: 'Defensive ward protective visual shield' },
             { id: 'm-thequeensdead', path: 'The Queen\'s Dead Bruh!', url: '/mods/thequeensdeadbruh/', desc: 'Clears Mistlands mist upon Queen defeat' },
+            { id: 'm-wardme', path: 'WardMeBruh', url: '/mods/wardmebruh/', desc: 'Role-based ward permissions, sub-wards & defense shields' },
             { id: 'm-xportal', path: 'XPortalNetworks', url: '/mods/xportalnetworks/', desc: 'Named & private portal networks with map ping' }
           ]
         },
@@ -1189,14 +1203,14 @@ function initBootloaderAndCli() {
       id: 'games',
       path: '/games/ (Games Matrix)',
       url: '/games/',
-      desc: 'Currently playing & active rotation (11 titles)',
+      desc: 'Currently playing, rotation & inactive archive (12 titles)',
       children: [
-        { id: 'g-wow', path: 'World of Warcraft: Midnight', url: '/games/', desc: '⚡ Actively Playing • Blizzard Entertainment' },
+        { id: 'g-wow-forever', path: 'World of Warcraft: Forever', url: '/games/', desc: '⚡ Actively Playing & Addon Dev • Blizzard Entertainment' },
         { id: 'g-valheim', path: 'Valheim', url: '/games/', desc: '⚡ Actively Playing • Iron Gate Studio' },
-        { id: 'g-techtonica', path: 'Techtonica', url: '/games/', desc: '⚡ Actively Playing • Fire Hose Games' },
         { id: 'g-satisfactory', path: 'Satisfactory', url: '/games/', desc: '⚡ Actively Playing • Coffee Stain Studios' },
-        { id: 'g-enshrouded', path: 'Enshrouded', url: '/games/', desc: '⚡ Actively Playing • Keen Games' },
-        { id: 'g-dune', path: 'Dune: Awakening', url: '/games/', desc: '🔄 In Rotation • Funcom' }
+        { id: 'g-enshrouded', path: 'Enshrouded', url: '/games/', desc: '⚡ Active Server Host • Keen Games' },
+        { id: 'g-techtonica', path: 'Techtonica', url: '/games/', desc: '🔄 In Rotation • Fire Hose Games' },
+        { id: 'g-wow-midnight', path: 'World of Warcraft: Midnight', url: '/games/', desc: '⏸ Inactive • Blizzard Entertainment' }
       ]
     },
     {
@@ -1236,6 +1250,7 @@ function initBootloaderAndCli() {
       ]
     },
     { id: 'discord', path: 'discord.gg/5YAJkRFBXt', url: 'https://discord.gg/5YAJkRFBXt', desc: 'Community Discord server bridge', isExternal: true },
+    { id: 'curseforge', path: 'curseforge.com/members/vapok', url: 'https://www.curseforge.com/members/vapok/projects', desc: 'World of Warcraft: Forever addons on CurseForge', isExternal: true },
     { id: 'github', path: 'github.com/Vapok', url: 'https://github.com/Vapok', desc: 'GitHub modding repositories', isExternal: true }
   ];
 
@@ -1618,15 +1633,15 @@ function initBootloaderAndCli() {
         printLine(`Node: vapok.io [185.199.108.153]`, 'info');
         printLine(`Kernel: VAPOK-OS v2026.1-x86_64`, 'info');
         printLine(`Status: ${isBooted ? 'ONLINE (Optimal)' : 'OFFLINE (Dormant)'}`, isBooted ? 'success' : 'warn');
-        printLine(`Active Mod Releases: 17 projects (Valheim, Techtonica & BepInEx)`, 'info');
-        printLine(`Spotlight Games: 11 active titles in rotation`, 'info');
+        printLine(`Active Mod & Addon Releases: 23 projects (WoW: Forever, Valheim, Techtonica & BepInEx)`, 'info');
+        printLine(`Spotlight Games: 12 titles tracked (WoW: Forever, Valheim, Satisfactory, Enshrouded...)`, 'info');
         printLine(`Uptime: ${Math.floor(performance.now() / 1000)}s since session start`, 'info');
         break;
 
       case 'mods':
       case 'modding':
-        printLine('--- MODULE REPOSITORY [ VALHEIM, TECHTONICA & BEPINEX ] ---', 'success');
-        printLine('17 active mods in development. Browse dossiers at: https://vapok.io/mods/', 'info');
+        printLine('--- MODULE REPOSITORY [ WOW: FOREVER, VALHEIM, TECHTONICA & BEPINEX ] ---', 'success');
+        printLine('23 active projects. Browse dossiers at: https://vapok.io/mods/ | CurseForge: https://www.curseforge.com/members/vapok/projects', 'info');
         const modsSection = document.getElementById('mods');
         if (modsSection) {
           modsSection.scrollIntoView({ behavior: 'smooth' });
@@ -1641,7 +1656,7 @@ function initBootloaderAndCli() {
       case 'games':
       case 'playing':
         printLine('--- CURRENTLY PLAYING MATRIX ---', 'success');
-        printLine('Active Rotation: WoW: Midnight, Valheim, Techtonica, Satisfactory, Dune: Awakening...', 'info');
+        printLine('Actively Playing: WoW: Forever, Valheim, Satisfactory, Enshrouded (WoW: Midnight inactive)', 'info');
         printLine('Full matrix directory: https://vapok.io/games/', 'info');
         const gamesSection = document.querySelector('.games-directory, .games-grid');
         if (gamesSection) {
@@ -1708,7 +1723,7 @@ function initBootloaderAndCli() {
       case 'creator':
       case 'vapok':
         printLine('--- CREATOR DOSSIER // VAPOK ---', 'success');
-        printLine('Operator: Vapok | 25+ Years Software Engineering | Valheim & Techtonica Modder', 'info');
+        printLine('Operator: Vapok | 25+ Years Software Engineering | WoW: Forever, Valheim & Techtonica Dev', 'info');
         printLine('Background: Penny Arcade PAX PC Room Manager, Storm Chaser (NWS), EMT/FF, Pilot, Speaker.', 'info');
         printLine('Full dossier: https://vapok.io/about/', 'info');
         if (window.location.pathname.includes('/about')) {

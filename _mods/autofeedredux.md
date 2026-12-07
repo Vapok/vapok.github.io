@@ -5,7 +5,7 @@ slug: "autofeedredux"
 name: "AutoFeedRedux"
 game: "Valheim"
 category: "valheim"
-version: "v2.0.11"
+version: "v2.0.16"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/AutoFeedRedux"
@@ -13,14 +13,14 @@ nexusmods_url: "https://www.nexusmods.com/valheim/mods/3168"
 thunderstore_url: "https://thunderstore.io/c/valheim/p/Vapok/AutoFeedRedux/"
 downloads: "47.5K+"
 icon: "/assets/images/mods/autofeedredux/icon.png"
-image: "/assets/images/mods/autofeedredux/autofeedredux-og.png"
 description: "Tired of forgetting to feed your pets? Make feeding your animals a breeze with the Auto Feed Redux! A simple Valheim mod for feeding your tames!"
 dependencies:
-  - "denikson-BepInExPack_Valheim-5.4.2351"
-  - "ValheimModding-Jotunn-2.30.2"
+  - "denikson-BepInExPack_Valheim-5.4.2360"
+  - "ValheimModding-Jotunn-2.30.3"
   - "ValheimModding-YamlDotNet-16.3.1"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/autofeedredux/autofeedredux-og.png"
 ---
 
 <div align="center" markdown="1">
@@ -131,6 +131,24 @@ All settings can be tailored in real-time using the in-game [BepInEx Configurati
 * 🤖 **[AI Agent Rules & Invariants](AGENTS.md)**: Guidelines for AI assistants (Cursor, Claude, Copilot, ChatGPT, Gemini).
 * ⚠️ **Integration Policy**: Auto Feed Redux is a self-contained mod without a public API. Do not use reflection or Harmony patches on internal classes.
 * 💡 **Feature Requests**: If you need integration hooks or functionality, open a [Feature Request](https://github.com/Vapok/AutoFeedRedux/issues) or reach out in our [Discord](https://discord.gg/5YAJkRFBXt).
+
+---
+
+## 🤖 AI Disclosure & Transparency Audit
+
+In accordance with mod store's various AI policies, below is the full transparency breakdown for **AutoFeedRedux**:
+
+* **Audit Status**: `AI ASSISTED`
+* **Weighted LLM Score**: `26.4%`
+
+| Category | Evaluated Surface | LLM Score | Status |
+| :--- | :--- | :--- | :--- |
+| **C# Assembly & Logic** | Decompiled C# source (95 files) | `23.4%` | C# codebase shows 23.4% line proportion across flagged files utilizing idiomatic utility structures and configuration patterns. |
+| **Package Manifest & Structure** | Manifest, structure & icon (v2.0.13) | `0.0%` | Package manifest and icon.png represent an authentic human desktop image-editor composite with clean metadata and branding. |
+| **Documentation & Copywriting** | Package documentation (7407 chars) | `85.0%` | Documentation features comprehensive, professionally structured Markdown with AI-assisted formatting, badges, and detailed configuration tables. |
+| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | Mod package is a pure C# code plugin with zero in-mod UnityFS asset bundles, embedded textures, or audio files. |
+
+---
 
 ## 🔒 Anonymous Telemetry, Error Reporting & Privacy
 

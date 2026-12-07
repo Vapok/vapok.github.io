@@ -2,7 +2,7 @@
 layout: page
 title: "Creator Dossier // About Vapok"
 permalink: /about/
-description: "Meet Vapok: Lifelong gamer, 25-year software engineer, Valheim & Unity modding architect, former storm chaser, EMT/FF, pilot, and founder of the Vapok Gaming Community."
+description: "Meet Vapok: Lifelong gamer, 25-year software engineer, World of Warcraft: Forever addon developer, Valheim & Unity modding architect, former storm chaser, EMT/FF, pilot, and founder of the Vapok Gaming Community."
 ---
 
 <!-- OPERATOR IDENTITY MATRIX -->
@@ -40,7 +40,7 @@ description: "Meet Vapok: Lifelong gamer, 25-year software engineer, Valheim & U
       Welcome to the <strong>Vapok Gaming Community</strong>! I've been a passionate gamer my entire life, and my mission here has always been two-fold: engineering rock-solid, production-grade modifications that genuinely elevate your gameplay, and cultivating a safe, welcoming, and vibrant space for gamers to chat, team up, and build lifelong friendships.
     </p>
     <p style="color: var(--text-main); font-size: 0.96rem; line-height: 1.65; margin-bottom: 1.25rem;">
-      Whether designing deep inventory automation systems for Valheim, coordinating multiplayer server megabases, or collaborating with fellow creators, everything built here is guided by a commitment to zero save-corruption risk, clean code, open collaboration, and pure love for gaming.
+      Whether designing deep inventory automation systems for Valheim, building raiding and quest-tracking addons for <em>World of Warcraft: Forever</em>, coordinating multiplayer server megabases, or collaborating with fellow creators, everything built here is guided by a commitment to zero save-corruption risk, clean code, open collaboration, and pure love for gaming.
     </p>
 
     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
@@ -116,10 +116,24 @@ description: "Meet Vapok: Lifelong gamer, 25-year software engineer, Valheim & U
         <span class="mod-card-id">MODDING_LAB // NOV 2022 – PRESENT</span>
         <h3 class="mod-title" style="color: var(--ice-blue-bright); font-size: 1.15rem;">Valheim &amp; Unity Modding Architecture</h3>
       </div>
-      <span class="status-badge cyan">16+ MOD RELEASES</span>
+      <span class="status-badge cyan">20+ MODS &amp; ADDONS</span>
     </div>
     <p style="color: var(--text-main); font-size: 0.92rem; line-height: 1.65;">
-      Starting in November 2022, I turned my attention to decompiling, patching, and engineering modifications for <em>Valheim</em> (and later <em>Techtonica</em>). Projects like <strong>AdventureBackpacks</strong>, <strong>AutoFeedRedux</strong>, <strong>XPortalNetworks</strong>, <strong>FastItemTransfer</strong>, and <strong>ShieldMeBruh</strong> have amassed hundreds of thousands of community downloads, with zero tolerance for save corruption and an emphasis on native game feel.
+      Starting in November 2022, I turned my attention to decompiling, patching, and engineering modifications for <em>Valheim</em> (and later <em>Techtonica</em>). Projects like <strong>AdventureBackpacks</strong>, <strong>AutoFeedRedux</strong>, <strong>XPortalNetworks</strong>, <strong>FastItemTransfer</strong>, and <strong>ShieldMeBruh</strong> have amassed over 1.7M community downloads, with zero tolerance for save corruption and an emphasis on native game feel.
+    </p>
+  </div>
+
+  <!-- World of Warcraft: Forever Addon Development -->
+  <div class="mod-card" style="border-left: 3px solid var(--glacial-mint);">
+    <div class="mod-card-header">
+      <div>
+        <span class="mod-card-id">CURSEFORGE // WOW: FOREVER</span>
+        <h3 class="mod-title" style="color: var(--glacial-mint); font-size: 1.15rem;">World of Warcraft: Forever Addon Development</h3>
+      </div>
+      <span class="status-badge mint">CURSEFORGE DEV</span>
+    </div>
+    <p style="color: var(--text-main); font-size: 0.92rem; line-height: 1.65;">
+      Continuing the legacy of my 200K+ download Classic <em>CommunityDKP</em> project, I actively develop Lua addons for <em>World of Warcraft: Forever</em> on <a href="https://www.curseforge.com/members/vapok/projects" target="_blank" rel="noopener noreferrer" style="color: var(--ice-blue); text-decoration: underline;">CurseForge</a>—including <a href="{{ '/mods/community-dkp-forever/' | relative_url }}" style="color: var(--glacial-mint); text-decoration: underline;"><strong>CommunityDKP Forever</strong></a> (Guild Mode, Community Teams, and Zero Sum Roll bidding) and <a href="{{ '/mods/questloghelper/' | relative_url }}" style="color: var(--glacial-mint); text-decoration: underline;"><strong>QuestLogHelper</strong></a> (bulk tracking, difficulty filters, and safe Abandon All workflows).
     </p>
   </div>
 </div>
@@ -199,6 +213,9 @@ description: "Meet Vapok: Lifelong gamer, 25-year software engineer, Valheim & U
   <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
     <a href="{{ site.donations.discord_invite }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-mint" style="font-size: 0.95rem; padding: 0.7rem 1.4rem;">
       [ 💬 JOIN DISCORD SERVER ]
+    </a>
+    <a href="https://www.curseforge.com/members/vapok/projects" target="_blank" rel="noopener noreferrer" class="cyber-btn" style="font-size: 0.95rem; padding: 0.7rem 1.25rem;">
+      [ 🔥 CURSEFORGE ADDONS ]
     </a>
     <a href="https://github.com/Vapok" target="_blank" rel="noopener noreferrer" class="cyber-btn" style="font-size: 0.95rem; padding: 0.7rem 1.25rem;">
       [ ⚡ GITHUB REPOSITORIES ]

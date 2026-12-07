@@ -1,9 +1,30 @@
-# 2.0.11 - Dependency Updates & Stability
-* Updated internal dependencies for stability.
+# 2.0.16 - Store Packaging & Dependency Alignment
+* **Compatibility**: Updated internal dependencies and store build packaging.
 
 <details>
 <summary><b>2.0 Changelog History (Valheim Release)</b> (<i>click to expand</i>)</summary>
 
+
+
+### 2.0.15 - Valheim 1.0.32 Update & Container Feeding Fix
+* **Container Feeding Fix**: Fixed an error that could occur when tamed animals tried to eat from a container that was unloaded or removed.
+* **Compatibility**: Updated Jotunn to 2.30.3 and dependencies for Valheim 1.0.32 stability.
+
+### 2.0.14 - Valheim 1.0.30 Update & Dependency Alignment
+* **Compatibility**: Updated dependencies for Valheim 1.0.30 stability.
+### 2.0.13 - Valheim 1.0.21 Feeding Fix & Dependency Updates
+* **Creature Feeding Fix**: Fixed an issue in Valheim 1.0.21 where animals could fail to eat from containers due to a game update change.
+* **Documentation**: Added AI transparency audit disclosure to README.
+* **Compatibility**: Updated dependencies for Valheim 1.0.21 and BepInEx 5.4.2360.
+
+
+
+
+### 2.0.12 - Dependency Updates & Valheim 1.0.20 Alignment
+* **Compatibility**: Updated internal dependencies for stability and Valheim 1.0.20 compatibility.
+
+### 2.0.11 - Dependency Updates & Stability
+* Updated internal dependencies for stability.
 
 ### 2.0.10 - Compatibility Stability
 * **Compatibility Stability**: Updated dependencies for third party mod compatibilities.

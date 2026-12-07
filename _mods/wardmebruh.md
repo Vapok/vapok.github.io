@@ -5,7 +5,7 @@ slug: "wardmebruh"
 name: "WardMeBruh"
 game: "Valheim"
 category: "valheim"
-version: "v1.0.0"
+version: "v1.0.7"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/WardMeBruh"
@@ -13,14 +13,14 @@ nexusmods_url: "https://www.nexusmods.com/valheim/mods/4434"
 thunderstore_url: "https://thunderstore.io/c/valheim/p/Vapok/WardMeBruh/"
 downloads: "727"
 icon: "/assets/images/mods/wardmebruh/icon.png"
-image: "/assets/images/mods/wardmebruh/wardmebruh-og.png"
 description: "Ward Me Bruh! expands the vanilla Valheim ward with role-based permissions, multi-ward compound linking, nested sub-wards, automated base upkeep, and configurable defense shields, as well as an optional progression system."
 dependencies:
-  - "denikson-BepInExPack_Valheim-5.4.2351"
-  - "ValheimModding-Jotunn-2.30.2"
+  - "denikson-BepInExPack_Valheim-5.4.2360"
+  - "ValheimModding-Jotunn-2.30.3"
   - "ValheimModding-YamlDotNet-16.3.1"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/wardmebruh/wardmebruh-og.png"
 ---
 
 <div align="center" markdown="1">
@@ -219,6 +219,26 @@ Due to the nature of shared features and overlapping ward area management, WardM
 
 ---
 
+## 🌐 Supported Languages
+
+WardMeBruh includes localization support for all 35 languages supported by Valheim:
+
+<div align="center" markdown="1">
+
+🌲 **Abenaki** • 🇧🇬 **Bulgarian** • 🇨🇳 **Chinese (Simplified)** • 🇹🇼 **Chinese (Traditional)** • 🇭🇷 **Croatian**  
+🇨🇿 **Czech** • 🇩🇰 **Danish** • 🇳🇱 **Dutch** • 🇺🇸 **English** • 🇫🇮 **Finnish**  
+🇫🇷 **French** • 🇬🇪 **Georgian** • 🇩🇪 **German** • 🇬🇷 **Greek** • 🇮🇳 **Hindi**  
+🇭🇺 **Hungarian** • 🇮🇸 **Icelandic** • 🇮🇹 **Italian** • 🇯🇵 **Japanese** • 🇰🇷 **Korean**  
+🇱🇹 **Lithuanian** • 🇲🇰 **Macedonian** • 🇳🇴 **Norwegian** • 🇵🇱 **Polish** • 🇧🇷 **Portuguese (Brazilian)**  
+🇵🇹 **Portuguese (European)** • 🇷🇴 **Romanian** • 🇷🇺 **Russian** • 🇷🇸 **Serbian** • 🇸🇰 **Slovak**  
+🇪🇸 **Spanish** • 🇸🇪 **Swedish** • 🇹🇭 **Thai** • 🇹🇷 **Turkish** • 🇺🇦 **Ukrainian**
+
+</div>
+
+*Translations can be customized or added in the `Translations/` folder inside your WardMeBruh mod directory (`BepInEx/plugins/Vapok-WardMeBruh/Translations/`). Some translations updated by AI. Please let me know if you find any issues with the translations.*
+
+---
+
 ## 📦 Installation & Server Setup
 
 ### Mod Manager (Recommended)
@@ -251,6 +271,22 @@ Looking to integrate your mod with WardMeBruh or build compatibility?
 * 📦 **[Zero-Dependency Client Wrapper](Docs/WardMeBruhAPI_Client.cs)**: Drop-in C# file to safely integrate with zero external DLL dependencies.
 * ⚠️ **Strict Policy**: Do not use reflection or Harmony patches on internal classes; always use the public API.
 * 💡 **Need New API Features?**: Open a [Feature Request](https://github.com/Vapok/WardMeBruh/issues) or discuss it in our [Discord](https://discord.gg/5YAJkRFBXt).
+
+---
+
+## 🤖 AI Disclosure & Transparency Audit
+
+In accordance with mod store's various AI policies, below is the full transparency breakdown for **WardMeBruh**:
+
+* **Audit Status**: `AI GENERATED`
+* **Weighted LLM Score**: `81.0%`
+
+| Category | Evaluated Surface | LLM Score | Status |
+| :--- | :--- | :--- | :--- |
+| **C# Assembly & Logic** | Decompiled C# source (193 files) | `100.0%` | 100.0% of the C# codebase is LLM-assisted, featuring systematic generative telemetry, clean structural patterns, and extensive service/UI architecture across 23 flagged substantive files. |
+| **Package Manifest & Structure** | Manifest, structure & icon (v1.0.4) | `50.0%` | manifest.json is human-crafted, but storefront icon.png (IMAGE 1) is an AI-generated digital illustration containing synthetic lighting, glowing runes, and baked-in typography. |
+| **Documentation & Copywriting** | Package documentation (20608 chars) | `95.0%` | The README.md is extensively structured and polished by an AI, featuring systematic emoji headers, comprehensive Markdown configuration tables, and detailed feature breakdown lists. |
+| **Visual & Audio Media** | In-package Unity & media assets | `60.0%` | The package contains 8 embedded AI-generated icon PNGs for Keystones along with procedural C# runtime texture/color generation in RuneTextureFactory and WardColorWheelPicker. |
 
 ---
 

@@ -12,12 +12,12 @@ website_url: "https://github.com/Vapok/TTMods-BetterCoreManagement"
 thunderstore_url: "https://thunderstore.io/c/techtonica/p/Vapok/BetterCoreManagement/"
 downloads: "2.7K+"
 icon: "/assets/images/mods/techtonica-bettercoremanagement/icon.png"
-image: "/assets/images/mods/techtonica-bettercoremanagement/techtonica-bettercoremanagement-og.png"
 description: "Research Core Manager that allows virtual research cores to be added even if Core Composers are full. Multiplayer Support included."
 dependencies:
   - "BepInEx-BepInExPack-5.4.2100"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/techtonica-bettercoremanagement/techtonica-bettercoremanagement-og.png"
 ---
 
 # BetterCoreManagement by Vapok

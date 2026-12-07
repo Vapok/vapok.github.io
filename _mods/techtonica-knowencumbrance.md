@@ -12,12 +12,12 @@ website_url: "https://github.com/Vapok/TTMods-KnowEncumbrance"
 thunderstore_url: "https://thunderstore.io/c/techtonica/p/Vapok/KnowEncumbrance/"
 downloads: "2.0K+"
 icon: "/assets/images/mods/techtonica-knowencumbrance/icon.png"
-image: "/assets/images/mods/techtonica-knowencumbrance/techtonica-knowencumbrance-og.png"
 description: "A Simple Techtonica mod that demystifies the Encumbrance Equation"
 dependencies:
   - "BepInEx-BepInExPack-5.4.2100"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/techtonica-knowencumbrance/techtonica-knowencumbrance-og.png"
 ---
 
 # KnowEncumbrance by Vapok

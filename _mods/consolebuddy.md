@@ -5,7 +5,7 @@ slug: "consolebuddy"
 name: "ConsoleBuddy"
 game: "Valheim"
 category: "valheim"
-version: "v2.0.11"
+version: "v2.0.16"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/ConsoleBuddy"
@@ -13,14 +13,14 @@ nexusmods_url: "https://www.nexusmods.com/valheim/mods/2315"
 thunderstore_url: "https://thunderstore.io/c/valheim/p/Vapok/ConsoleBuddy/"
 downloads: "4.4K+"
 icon: "/assets/images/mods/consolebuddy/icon.png"
-image: "/assets/images/mods/consolebuddy/consolebuddy-og.png"
 description: "A simple Valheim mod that allows you to adjust the look and feel of the in-game Console"
 dependencies:
-  - "denikson-BepInExPack_Valheim-5.4.2351"
-  - "ValheimModding-Jotunn-2.30.2"
+  - "denikson-BepInExPack_Valheim-5.4.2360"
+  - "ValheimModding-Jotunn-2.30.3"
   - "ValheimModding-YamlDotNet-16.3.1"
 has_changelog: true
 telemetry: true
+image: "/assets/images/mods/consolebuddy/consolebuddy-og.png"
 ---
 
 <div align="center" markdown="1">
@@ -129,6 +129,24 @@ Tailor all visual settings in real time via the in-game [BepInEx Configuration M
 * 🤖 **[AI Agent Rules & Invariants](AGENTS.md)**: Guidelines for AI assistants (Cursor, Claude, Copilot, ChatGPT, Gemini).
 * ⚠️ **Integration Policy**: ConsoleBuddy is a self-contained mod without a public API. Do not use reflection or Harmony patches on internal classes.
 * 💡 **Feature Requests**: If you need integration hooks or functionality, open a [Feature Request](https://github.com/Vapok/ConsoleBuddy/issues) or reach out in our [Discord](https://discord.gg/5YAJkRFBXt).
+
+---
+
+## 🤖 AI Disclosure & Transparency Audit
+
+In accordance with mod store's various AI policies, below is the full transparency breakdown for **ConsoleBuddy**:
+
+* **Audit Status**: `AI ASSISTED`
+* **Weighted LLM Score**: `15.0%`
+
+| Category | Evaluated Surface | LLM Score | Status |
+| :--- | :--- | :--- | :--- |
+| **C# Assembly & Logic** | Decompiled C# source (83 files) | `0.0%` | Authentic human-written C# codebase utilizing custom BepInEx managers and Harmony patches with 0% AI-generated idioms or markers. |
+| **Package Manifest & Structure** | Manifest, structure & icon (v2.0.13) | `0.0%` | Valid manifest.json accompanied by an authentic human desktop image-editor composite storefront icon containing standard GDI+/editor metadata chunks. |
+| **Documentation & Copywriting** | Package documentation (6967 chars) | `75.0%` | Comprehensive, AI-polished README.md featuring professional Markdown tables, badge bars, emoji-prefixed feature callouts, and structured documentation sections. |
+| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | Pure C# utility mod containing zero in-package UnityFS AssetBundles, embedded textures, or audio assets. |
+
+---
 
 ## 🔒 Anonymous Telemetry, Error Reporting & Privacy
 

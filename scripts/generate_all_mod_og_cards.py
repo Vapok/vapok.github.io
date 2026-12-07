@@ -69,6 +69,28 @@ def draw_radial_glow(canvas, cx, cy, radius, color_rgba):
 # =========================================================================
 MODS_CATALOGUE = [
     {
+        "slug": "adventurebackpacks-hd",
+        "title": "AdventureBackpacks HD",
+        "game": "VALHEIM",
+        "version": "v1.0.0",
+        "downloads": "2.0K+",
+        "subtitle": "High-Definition 2K Texture Companion Pack for AdventureBackpacks",
+        "desc": "Upscaled 2K materials, crisp normal maps, and high-resolution surface detail crafted for every AdventureBackpacks tier.",
+        "pills": [
+            (":: 2K UPSCALED TEXTURE PACK", (56, 189, 248)),
+            (":: HIGH-RES NORMAL & BUMP MAPS", (0, 245, 155)),
+            (":: DROP-IN OPTIONAL COMPANION", (251, 191, 36)),
+            (":: ZERO SAVEGAME DEPENDENCY", (192, 132, 252))
+        ],
+        "specs": [
+            ("ASSET TIER     :", "2048x2048 PBR diffuse & normal maps for AdventureBackpacks"),
+            ("PERFORMANCE    :", "Optional client-side visual upgrade; zero gameplay logic changes"),
+            ("COMPATIBILITY  :", "Valheim 1.0+, AdventureBackpacks v2.4.4+, Client-side optional")
+        ],
+        "prompt": "VISUAL UPGRADE: Equip your Viking packs in razor-sharp 2K fidelity.",
+        "glow": (56, 189, 248, 30)
+    },
+    {
         "slug": "autofeedredux",
         "title": "AutoFeedRedux",
         "game": "VALHEIM",
@@ -485,6 +507,52 @@ MODS_CATALOGUE = [
         ],
         "prompt": "TRANSIT SYSTEM: Step through a single gate and dial any outpost across your entire world.",
         "glow": (192, 132, 252, 30)
+    },
+    {
+        "slug": "community-dkp-forever",
+        "title": "CommunityDKP Forever",
+        "game": "WOW: FOREVER",
+        "version": "v1.2.0",
+        "downloads": "CURSEFORGE",
+        "subtitle": "Premier Raiding PuG & Guild DKP / Loot Tracking System",
+        "desc": "Complete guild & Community Teams DKP management, live loot bidding, Zero Sum Roll, raid timer, and audit history for World of Warcraft: Forever.",
+        "pills": [
+            (":: GUILD MODE & COMMUNITY TEAMS", (0, 245, 155)),
+            (":: 4 DKP MODES + ZERO SUM ROLL", (251, 191, 36)),
+            (":: LIVE OFFICER & RAIDER BIDDING", (56, 189, 248)),
+            (":: RAID TIMER & LOOT AUDIT LOGS", (192, 132, 252))
+        ],
+        "specs": [
+            ("BIDDING MODES  :", "Minimum Bid, Static Values, Roll-Based, Zero Sum & Zero Sum Roll"),
+            ("CROSS-GUILD    :", "Team Codes, Leader/Co-Leader/Master Looter roles & isolated DKP"),
+            ("COMPATIBILITY  :", "World of Warcraft: Forever 1.60.1 (Interface 16001) on CurseForge")
+        ],
+        "prompt": "RAID PROTOCOL: Run guild raids and cross-guild community teams with zero friction.",
+        "tag": "[ CURSEFORGE ]",
+        "glow": (192, 132, 252, 30)
+    },
+    {
+        "slug": "questloghelper",
+        "title": "QuestLogHelper",
+        "game": "WOW: FOREVER",
+        "version": "v1.3.1",
+        "downloads": "CURSEFORGE",
+        "subtitle": "Bulk Quest Tracking, Filters & Abandon All Utility",
+        "desc": "Control automatic quest tracking, track or untrack quests in bulk, filter by difficulty/status/dungeon exclusion, and safely bulk abandon quests.",
+        "pills": [
+            (":: BULK & ZONE TRACKING CONTROLS", (56, 189, 248)),
+            (":: OR / AND DIFFICULTY FILTERS", (0, 245, 155)),
+            (":: EXCLUDE DUNGEON & RAID QUESTS", (251, 191, 36)),
+            (":: SAFE ABANDON ALL CONFIRMATION", (249, 115, 22))
+        ],
+        "specs": [
+            ("AUTO-TRACKING  :", "Toggle account-wide autoQuestWatch cleanly from gear menu or /qlh"),
+            ("FILTER ENGINE  :", "Completed, Grey/Green/Yellow/Orange/Red, Below Level & Dungeon exclusion"),
+            ("COMPATIBILITY  :", "World of Warcraft: Forever 1.60.1 (Interface 16001) on CurseForge")
+        ],
+        "prompt": "QUEST CONTROL: Take full command of your quest log tracking and cleanup workflow.",
+        "tag": "[ CURSEFORGE ]",
+        "glow": (56, 189, 248, 30)
     }
 ]
 
@@ -524,11 +592,13 @@ def generate_card_for_mod(mod_data):
     
     # Game Badge (Centered with Dark Fill)
     game_str = mod_data.get("game", "VALHEIM")
-    draw.rounded_rectangle([(845, 35), (975, 60)], radius=4, fill=(12, 24, 40, 255), outline=CYAN_ACCENT, width=1)
     g_text = f"[ {game_str} ]"
     g_bbox = FONT_MONO_SM.getbbox(g_text)
     gw = g_bbox[2] - g_bbox[0]
-    draw.text((845 + (130 - gw) // 2, 41), g_text, font=FONT_MONO_SM, fill=CYAN_BRIGHT)
+    badge_w = max(130, gw + 24)
+    badge_x1 = 975 - badge_w
+    draw.rounded_rectangle([(badge_x1, 35), (975, 60)], radius=4, fill=(12, 24, 40, 255), outline=CYAN_ACCENT, width=1)
+    draw.text((badge_x1 + (badge_w - gw) // 2, 41), g_text, font=FONT_MONO_SM, fill=CYAN_BRIGHT)
     
     # Status Badge (Centered with Dark Fill)
     draw.rounded_rectangle([(985, 35), (1155, 60)], radius=4, fill=(10, 28, 28, 255), outline=MINT_ACCENT, width=1)
@@ -553,7 +623,9 @@ def generate_card_for_mod(mod_data):
     stat_y1 = 448
     draw.rounded_rectangle([(thumb_x1, stat_y1), (thumb_x2, stat_y1 + 42)], radius=6, fill=(18, 26, 40, 255), outline=AMBER_ACCENT, width=1)
     dl = mod_data.get("downloads", "")
-    if dl and dl != "ACTIVE":
+    if dl == "CURSEFORGE":
+        stat_text = ">> LIVE ON CURSEFORGE <<"
+    elif dl and dl != "ACTIVE":
         stat_text = f">> {dl} DOWNLOADS <<"
     else:
         stat_text = ">> VERIFIED EXPANSION <<"
@@ -630,7 +702,8 @@ def generate_card_for_mod(mod_data):
     draw.text((prompt_x1 + 14, prompt_box_y + 26), mod_data.get("prompt", ""), font=FONT_MONO_SM, fill=AMBER_ACCENT)
     
     # Far right tags
-    draw.text((1035, prompt_box_y + 9), "[ SERVERSYNC ]", font=FONT_MONO_MICRO, fill=MINT_ACCENT)
+    tag_text = mod_data.get("tag", "[ SERVERSYNC ]")
+    draw.text((1035, prompt_box_y + 9), tag_text, font=FONT_MONO_MICRO, fill=MINT_ACCENT)
     draw.text((1045, prompt_box_y + 36), "MIT LICENSE", font=FONT_MONO_MICRO, fill=TEXT_MUTED)
     
     final_img = Image.new("RGB", img.size, (6, 10, 18))
