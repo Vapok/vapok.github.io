@@ -10,7 +10,7 @@ status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/AdventureBackpacks/tree/main/AdventureBackpacks.HD"
 thunderstore_url: "https://thunderstore.io/c/valheim/p/Vapok/AdventureBackpacks_HD/"
-downloads: "2.1K+"
+downloads: "2.2K+"
 icon: "/assets/images/mods/adventurebackpacks-hd/icon.png"
 description: "High-Definition 2K texture companion pack for Adventure Backpacks featuring upscaled materials and normal maps."
 dependencies:
