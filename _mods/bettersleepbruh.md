@@ -5,7 +5,7 @@ slug: "bettersleepbruh"
 name: "BetterSleepBruh"
 game: "Valheim"
 category: "valheim"
-version: "v2.1.7"
+version: "v2.1.9"
 status: "ACTIVE"
 badge_color: "mint"
 website_url: "https://github.com/Vapok/BetterSleepBruh"
@@ -169,15 +169,15 @@ Configure via the in-game [BepInEx Configuration Manager](https://github.com/Bep
 
 In accordance with mod store's various AI policies, below is the full transparency breakdown for **BetterSleepBruh**:
 
-* **Audit Status**: `AI ASSISTED`
-* **Weighted LLM Score**: `39.8%`
+* **Audit Status**: `AI GENERATED`
+* **Weighted LLM Score**: `36.3%`
 
 | Category | Evaluated Surface | LLM Score | Status |
 | :--- | :--- | :--- | :--- |
-| **C# Assembly & Logic** | Decompiled C# source (95 files) | `57.0%` | Evaluated C# codebase across 13 substantive author files (2589 lines), identifying LLM authoring idioms and architectural scaffolding across approximately 57% of the codebase. |
-| **Package Manifest & Structure** | Manifest, structure & icon (v2.1.3) | `0.0%` | Evaluated manifest.json alongside storefront icon.png; the icon exhibits desktop image-editor composite artifacts (pHYs chunk and Snagit/GDI+ IDAT block sizing), resulting in a 0.0% authentic human composite score. |
-| **Documentation & Copywriting** | Package documentation (9058 chars) | `85.0%` | Evaluated README.md; the documentation is heavily structured with systematic emoji-prefixed section headers, comprehensive Markdown config/feature tables, and GitHub-style formatting indicative of AI assistance. |
-| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | Evaluated in-package embedded media resources (sleephud_bed.png, sleephud_moon.png, sleephud_pillow.png); these consist of clean 2D vector UI icons without AI generation or upscaling artifacts. |
+| **C# Assembly & Logic** | Decompiled C# source (95 files) | `48.3%` | Forensic telemetry indicates approximately 48.3% of the substantive C# codebase (1,551 of 3,214 lines across 3 core files including SleepHudView.cs and SleepTracker.cs) exhibits structured post-decompilation LLM idioms and component state scaffolding. |
+| **Package Manifest & Structure** | Manifest, structure & icon (v2.1.9) | `0.0%` | Package manifest is properly structured, and the 256x256 storefront icon (icon.png) contains explicit desktop image-editor metadata chunks with flat brand and screenshot composition indicating a 100% authentic human asset. |
+| **Documentation & Copywriting** | Package documentation (10612 chars) | `85.0%` | The README.md features systematic emoji-prefixed section headers, HTML alignment blocks, structured Markdown compatibility and configuration tables, and polished promotional copywriting characteristic of extensive LLM formatting. |
+| **Visual & Audio Media** | In-package Unity & media assets | `0.0%` | The mod contains zero in-mod UnityFS AssetBundles and only 3 simple embedded PNG vector/pixel UI resource icons (sleephud_bed.png, sleephud_moon.png, sleephud_pillow.png) without AI generation artifacts. |
 
 ---
 

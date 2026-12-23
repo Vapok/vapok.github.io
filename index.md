@@ -5,9 +5,14 @@ title: Home
 
 {% include ascii-banner.html %}
 
-{% assign featured_mod = site.mods | where: "slug", "community-dkp-forever" | first %}
+{% assign featured_mod = site.mods | where: "slug", "tradechatui" | first %}
 {% if featured_mod == nil %}
-  {% assign featured_mod = site.data.mods | where: "slug", "community-dkp-forever" | first %}
+  {% assign featured_mod = site.data.mods | where: "slug", "tradechatui" | first %}
+{% endif %}
+
+{% assign secondary_mod = site.mods | where: "slug", "community-dkp-forever" | first %}
+{% if secondary_mod == nil %}
+  {% assign secondary_mod = site.data.mods | where: "slug", "community-dkp-forever" | first %}
 {% endif %}
 
 <!-- FEATURED ADDON SPOTLIGHT -->
@@ -19,7 +24,7 @@ title: Home
     </div>
     <div class="featured-status-tag">
       <span class="telemetry-radar-dot" style="background: var(--glacial-mint); box-shadow: 0 0 8px var(--glacial-mint); width: 7px; height: 7px; border-radius: 50%; display: inline-block;" aria-hidden="true"></span>
-      <span>STATUS: LIVE ON CURSEFORGE // {{ featured_mod.version | default: 'v1.2.0' }}</span>
+      <span>STATUS: LIVE ON CURSEFORGE // {{ featured_mod.version | default: 'v1.0.2' }}</span>
     </div>
   </div>
 
@@ -29,54 +34,54 @@ title: Home
       <!-- LEFT: METADATA & VALUE PROPOSITION -->
       <div class="featured-spotlight-info">
         <div class="featured-badge-row">
-          <span class="status-badge mint">★ FEATURED</span>
+          <span class="status-badge mint">★ NEW FEATURED</span>
           <span class="status-badge amber">WOW: FOREVER</span>
           <span class="status-badge purple">CURSEFORGE</span>
-          <span class="status-badge cyan">GUILD &amp; COMMUNITY TEAMS</span>
+          <span class="status-badge cyan">TRADE &amp; ADVERTISER</span>
         </div>
 
         <div class="featured-header-row">
-          <a href="{{ '/mods/community-dkp-forever/' | relative_url }}" class="featured-icon-link" aria-label="View CommunityDKP Forever Dossier">
-            <img src="{{ featured_mod.icon | default: '/assets/images/mods/community-dkp-forever/icon.png' | relative_url }}" alt="CommunityDKP Forever Icon" class="featured-mod-icon">
+          <a href="{{ '/mods/tradechatui/' | relative_url }}" class="featured-icon-link" aria-label="View TradeChatUI Dossier">
+            <img src="{{ featured_mod.icon | default: '/assets/images/mods/tradechatui/icon.png' | relative_url }}" alt="TradeChatUI Icon" class="featured-mod-icon">
           </a>
           <div>
             <h2 class="featured-mod-title">
-              <a href="{{ '/mods/community-dkp-forever/' | relative_url }}">CommunityDKP Forever</a>
+              <a href="{{ '/mods/tradechatui/' | relative_url }}">TradeChatUI</a>
             </h2>
             <div class="featured-mod-subhead">
-              Premier Raiding PuG &amp; Guild DKP / Loot Tracking System for World of Warcraft: Forever
+              Personal Trade Chat Feed, Threaded Whispers &amp; Ad Composer for World of Warcraft: Forever
             </div>
           </div>
         </div>
 
         <p class="featured-mod-desc">
-          Carrying forward the 200K+ download Classic CommunityDKP heritage, rebuilt from the ground up for <strong>World of Warcraft: Forever</strong>. Run classic <strong>Guild Mode</strong> raids alongside cross-guild <strong>Community Teams</strong> with isolated rosters, live bidding windows, and v1.2.0 <strong>Zero Sum Roll</strong> auctions.
+          A calmer, smarter way to keep up with Trade chat in <strong>World of Warcraft: Forever</strong>. Sort live posts into <strong>Selling</strong>, <strong>Buying</strong>, and <strong>Services</strong> tabs with gold highlights matching your character's known recipes, class services, bag items, and Watchlist, manage private <strong>Whispers</strong> in per-player threads, and compose timed ads with live <code>%sl%</code> skill tokens.
         </p>
 
         <!-- Key Feature Highlights -->
         <div class="featured-highlights-grid">
           <div class="featured-highlight-item">
-            <span class="highlight-bullet">🛡️</span>
+            <span class="highlight-bullet">📊</span>
             <div>
-              <strong>Guild Mode &amp; Community Teams:</strong> Run guild raids and cross-guild PUG teams side by side with Team Codes and dedicated roles.
+              <strong>Sorted Trade Feed (Selling / Buying / Services):</strong> Live WTS, WTB, and crafting/class service tabs with All/Relevant toggle, duplicate collapsing, and gold match tags.
             </div>
           </div>
           <div class="featured-highlight-item">
-            <span class="highlight-bullet">🎲</span>
+            <span class="highlight-bullet">📢</span>
             <div>
-              <strong>Four DKP Modes + Zero Sum Roll:</strong> Minimum Bid, Static Values, Roll-Based Bidding, and Zero-Sum DKP with gold tie highlighting.
+              <strong>Ad Composer &amp; Source Browser:</strong> Saved templates, profession/class/bag item chips, WTS/WTB/LFW/LF tag helpers, live <code>%sl%</code> skill tokens, and click-to-post repeat timers.
             </div>
           </div>
           <div class="featured-highlight-item">
-            <span class="highlight-bullet">⏱️</span>
+            <span class="highlight-bullet">💬</span>
             <div>
-              <strong>Raid Timer &amp; Audit History:</strong> Automated raid interval awards, boss bonuses, standby tracking, decay, and complete loot logs.
+              <strong>Quiet Trade Chat &amp; Threaded Whispers:</strong> Dedicated Trade Only stream with chatter filtering, one Whisper thread per player, and a city launcher with match &amp; unread badges.
             </div>
           </div>
           <div class="featured-highlight-item">
             <span class="highlight-bullet">🔥</span>
             <div>
-              <strong>Free &amp; Open Source on CurseForge:</strong> Built natively for Forever client <code>1.60.1</code> with full GitHub Wiki documentation.
+              <strong>Free &amp; Open Source on CurseForge:</strong> Built natively for Forever client <code>1.60.1</code> (<code>16001</code>) using authentic WoW frames with zero external dependencies.
             </div>
           </div>
         </div>
@@ -89,7 +94,7 @@ title: Home
           </div>
           <div class="featured-spec-chip">
             <span class="spec-label">VERSION:</span>
-            <span class="spec-val">{{ featured_mod.version | default: 'v1.2.0' }}</span>
+            <span class="spec-val">{{ featured_mod.version | default: 'v1.0.2' }}</span>
           </div>
           <div class="featured-spec-chip">
             <span class="spec-label">PLATFORM:</span>
@@ -103,14 +108,14 @@ title: Home
 
         <!-- Action buttons -->
         <div class="featured-actions-row">
-          <a href="{{ '/mods/community-dkp-forever/' | relative_url }}" class="cyber-btn btn-mint" style="font-size: 0.85rem; padding: 0.55rem 1.15rem;">
+          <a href="{{ '/mods/tradechatui/' | relative_url }}" class="cyber-btn btn-mint" style="font-size: 0.85rem; padding: 0.55rem 1.15rem;">
             [ 📂 VIEW DOSSIER &amp; GALLERY &rarr; ]
           </a>
-          <a href="{{ featured_mod.curseforge_url | default: 'https://www.curseforge.com/wow/addons/community-dkp-forever-premier-raiding-guild-dkp' }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-amber" style="font-size: 0.82rem; padding: 0.55rem 0.95rem;">
+          <a href="{{ featured_mod.curseforge_url | default: 'https://www.curseforge.com/wow/addons/tradechatui' }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-amber" style="font-size: 0.82rem; padding: 0.55rem 0.95rem;">
             [ 🔥 DOWNLOAD ON CURSEFORGE ]
           </a>
-          <a href="{{ featured_mod.wiki_url | default: 'https://github.com/Vapok/CommunityDKPForever/wiki/Home' }}" target="_blank" rel="noopener noreferrer" class="cyber-btn" style="font-size: 0.82rem; padding: 0.55rem 0.95rem;">
-            [ 📖 WIKI &amp; GUIDES ]
+          <a href="{{ featured_mod.website_url | default: 'https://github.com/Vapok/TradeChatUI' }}" target="_blank" rel="noopener noreferrer" class="cyber-btn" style="font-size: 0.82rem; padding: 0.55rem 0.95rem;">
+            [ &lt;/&gt; GITHUB SOURCE ]
           </a>
           <a href="https://www.curseforge.com/members/vapok/projects" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-secondary" style="font-size: 0.82rem; padding: 0.55rem 0.85rem;">
             [ ALL CURSEFORGE ADDONS ]
@@ -129,7 +134,7 @@ title: Home
             </div>
             <div style="display: flex; align-items: center; gap: 0.6rem;">
               <button type="button" id="featured-expand-btn" class="preview-expand-btn cyber-btn" title="Open full resolution in lightbox">[ ⛶ FULLSCREEN ]</button>
-              <a href="{{ '/mods/community-dkp-forever/#gallery' | relative_url }}" class="preview-gallery-link">
+              <a href="{{ '/mods/tradechatui/#gallery' | relative_url }}" class="preview-gallery-link">
                 [ FULL GALLERY &rarr; ]
               </a>
             </div>
@@ -148,8 +153,8 @@ title: Home
             <div id="featured-caption-desc" class="featured-caption-desc">{{ first_gallery.desc }}</div>
           </div>
 
-          <!-- Thumbnail Strip (All 8 Screenshots) -->
-          <div class="featured-thumb-strip" role="tablist" aria-label="Featured Screenshots">
+          <!-- Thumbnail Strip (All 6 Screenshots) -->
+          <div class="featured-thumb-strip cols-3" role="tablist" aria-label="Featured Screenshots">
             {% for item in featured_mod.gallery %}
               <button type="button" class="featured-thumb-btn{% if forloop.first %} active{% endif %}" 
                       data-index="{{ forloop.index0 }}"
@@ -159,11 +164,92 @@ title: Home
                       data-desc="{{ item.desc | escape }}"
                       aria-label="View {{ item.title | escape }}">
                 <img src="{{ item.thumb | default: item.image | relative_url }}" alt="{{ item.title | escape }}">
-                <span>{{ item.title | truncate: 12 }}</span>
+                <span>{{ item.title | truncate: 16 }}</span>
               </button>
             {% endfor %}
           </div>
         </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECONDARY FEATURED ADDON -->
+<section id="secondary-featured-mod" class="secondary-spotlight-section" aria-label="Also Featured Addon">
+  <div class="section-header">
+    <div class="section-title">
+      <span>// ALSO_FEATURED</span>
+      <span class="section-title-tag">[ WOW: FOREVER &bull; RAID &amp; LOOT ]</span>
+    </div>
+    <div class="featured-status-tag secondary-status-tag">
+      <span>{{ secondary_mod.version | default: 'v2.0.0' }}{% if secondary_mod.downloads and secondary_mod.downloads != '' %} // {{ secondary_mod.downloads }} CURSEFORGE DOWNLOADS{% endif %}</span>
+    </div>
+  </div>
+
+  <div class="secondary-spotlight-box">
+    <div class="secondary-spotlight-grid">
+
+      <!-- LEFT: COMPACT METADATA -->
+      <div class="secondary-spotlight-info">
+        <div class="featured-badge-row secondary-badge-row">
+          <span class="status-badge cyan">★ ALSO FEATURED</span>
+          <span class="status-badge amber">WOW: FOREVER</span>
+          <span class="status-badge mint">DKP &amp; NON-DKP LOOT</span>
+        </div>
+
+        <div class="secondary-header-row">
+          <a href="{{ '/mods/community-dkp-forever/' | relative_url }}" class="featured-icon-link" aria-label="View CommunityDKP Forever Dossier">
+            <img src="{{ secondary_mod.icon | default: '/assets/images/mods/community-dkp-forever/icon.png' | relative_url }}" alt="CommunityDKP Forever Icon" class="secondary-mod-icon">
+          </a>
+          <div>
+            <h3 class="secondary-mod-title">
+              <a href="{{ '/mods/community-dkp-forever/' | relative_url }}">CommunityDKP Forever</a>
+            </h3>
+            <div class="secondary-mod-subhead">
+              Premier Raiding PuG &amp; Guild DKP / Loot Council / MS &gt; OS +1 System
+            </div>
+          </div>
+        </div>
+
+        <p class="secondary-mod-desc">
+          Carrying forward the 200K+ Classic CommunityDKP heritage, rebuilt for <strong>World of Warcraft: Forever</strong>. Run <strong>Guild Mode</strong> raids alongside cross-guild <strong>Community Teams</strong> with 4 DKP modes (including Zero Sum Roll) plus v2.0.0 Non-DKP modes: <strong>MS &gt; OS +1</strong> and <strong>Loot Council</strong>.
+        </p>
+
+        <div class="secondary-highlights-row">
+          <span class="secondary-highlight-chip">🛡️ Guild &amp; Community Teams</span>
+          <span class="secondary-highlight-chip">🎲 4 DKP Modes + Zero Sum Roll</span>
+          <span class="secondary-highlight-chip">⚖️ MS &gt; OS +1 &amp; Loot Council</span>
+          <span class="secondary-highlight-chip">⏱️ Raid Timer &amp; Audit Logs</span>
+        </div>
+
+        <div class="secondary-actions-row">
+          <a href="{{ '/mods/community-dkp-forever/' | relative_url }}" class="cyber-btn btn-mint" style="font-size: 0.78rem; padding: 0.42rem 0.9rem;">
+            [ 📂 VIEW DOSSIER &rarr; ]
+          </a>
+          <a href="{{ secondary_mod.curseforge_url | default: 'https://www.curseforge.com/wow/addons/community-dkp-forever-premier-raiding-guild-dkp' }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-amber" style="font-size: 0.78rem; padding: 0.42rem 0.85rem;">
+            [ 🔥 CURSEFORGE ]
+          </a>
+          <a href="{{ secondary_mod.wiki_url | default: 'https://github.com/Vapok/CommunityDKPForever/wiki/Home' }}" target="_blank" rel="noopener noreferrer" class="cyber-btn btn-secondary" style="font-size: 0.78rem; padding: 0.42rem 0.85rem;">
+            [ 📖 WIKI &amp; GUIDES ]
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: COMPACT GALLERY PREVIEW -->
+      <div class="secondary-spotlight-media">
+        {% assign sec_first_gallery = secondary_mod.gallery.first %}
+        <div id="secondary-preview-stage" class="secondary-preview-stage" role="button" tabindex="0" title="Open CommunityDKP Forever screenshot gallery" aria-label="Open CommunityDKP Forever screenshot gallery in lightbox">
+          <img src="{{ sec_first_gallery.image | default: '/assets/images/mods/community-dkp-forever/gallery/01-roster-window.png' | relative_url }}"
+               alt="{{ sec_first_gallery.title | default: 'CommunityDKP Forever Main DKP Roster Window' | escape }}"
+               class="secondary-preview-img"
+               loading="lazy">
+          <div class="secondary-preview-overlay">
+            <span class="secondary-preview-label">// ROSTER PREVIEW</span>
+            <span class="secondary-preview-badge">[ ⛶ OPEN GALLERY ({{ secondary_mod.gallery.size | default: 8 }}) ]</span>
+          </div>
+        </div>
+        <script type="application/json" id="secondary-featured-gallery-data">[{% for item in secondary_mod.gallery %}{"src":{{ item.image | relative_url | jsonify }},"title":{{ item.title | jsonify }},"desc":{{ item.desc | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
       </div>
 
     </div>
@@ -243,7 +329,7 @@ title: Home
       </p>
       
       <p>
-        From guild DKP &amp; raid loot systems to survival automation and QoL utilities, every project prioritizes performance, customizability, clean architecture, and long-term data stability.
+        From guild DKP, raid loot, and Trade chat UI systems to survival automation and QoL utilities, every project prioritizes performance, customizability, clean architecture, and long-term data stability.
       </p>
 
       <hr>

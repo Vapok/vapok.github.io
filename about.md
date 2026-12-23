@@ -40,7 +40,7 @@ description: "Meet Vapok: Lifelong gamer, 25-year software engineer, World of Wa
       Welcome to the <strong>Vapok Gaming Community</strong>! I've been a passionate gamer my entire life, and my mission here has always been two-fold: engineering rock-solid, production-grade modifications that genuinely elevate your gameplay, and cultivating a safe, welcoming, and vibrant space for gamers to chat, team up, and build lifelong friendships.
     </p>
     <p style="color: var(--text-main); font-size: 0.96rem; line-height: 1.65; margin-bottom: 1.25rem;">
-      Whether designing deep inventory automation systems for Valheim, building raiding and quest-tracking addons for <em>World of Warcraft: Forever</em>, coordinating multiplayer server megabases, or collaborating with fellow creators, everything built here is guided by a commitment to zero save-corruption risk, clean code, open collaboration, and pure love for gaming.
+      Whether designing deep inventory automation systems for Valheim, building raiding, trade chat, and quest-tracking addons for <em>World of Warcraft: Forever</em>, coordinating multiplayer server megabases, or collaborating with fellow creators, everything built here is guided by a commitment to zero save-corruption risk, clean code, open collaboration, and pure love for gaming.
     </p>
 
     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
@@ -133,7 +133,7 @@ description: "Meet Vapok: Lifelong gamer, 25-year software engineer, World of Wa
       <span class="status-badge mint">CURSEFORGE DEV</span>
     </div>
     <p style="color: var(--text-main); font-size: 0.92rem; line-height: 1.65;">
-      Continuing the legacy of my 200K+ download Classic <em>CommunityDKP</em> project, I actively develop Lua addons for <em>World of Warcraft: Forever</em> on <a href="https://www.curseforge.com/members/vapok/projects" target="_blank" rel="noopener noreferrer" style="color: var(--ice-blue); text-decoration: underline;">CurseForge</a>—including <a href="{{ '/mods/community-dkp-forever/' | relative_url }}" style="color: var(--glacial-mint); text-decoration: underline;"><strong>CommunityDKP Forever</strong></a> (Guild Mode, Community Teams, and Zero Sum Roll bidding) and <a href="{{ '/mods/questloghelper/' | relative_url }}" style="color: var(--glacial-mint); text-decoration: underline;"><strong>QuestLogHelper</strong></a> (bulk tracking, difficulty filters, and safe Abandon All workflows).
+      Continuing the legacy of my 200K+ download Classic <em>CommunityDKP</em> project, I actively develop Lua addons for <em>World of Warcraft: Forever</em> on <a href="https://www.curseforge.com/members/vapok/projects" target="_blank" rel="noopener noreferrer" style="color: var(--ice-blue); text-decoration: underline;">CurseForge</a>—including <a href="{{ '/mods/tradechatui/' | relative_url }}" style="color: var(--glacial-mint); text-decoration: underline;"><strong>TradeChatUI</strong></a> (sorted WTS/WTB/Services feeds, character relevance matching, threaded Whispers, and ad composer), <a href="{{ '/mods/community-dkp-forever/' | relative_url }}" style="color: var(--glacial-mint); text-decoration: underline;"><strong>CommunityDKP Forever</strong></a> (Guild Mode, Community Teams, 4 DKP modes, MS &gt; OS +1, and Loot Council), and <a href="{{ '/mods/questloghelper/' | relative_url }}" style="color: var(--glacial-mint); text-decoration: underline;"><strong>QuestLogHelper</strong></a> (bulk tracking, difficulty filters, and safe Abandon All workflows).
     </p>
   </div>
 </div>

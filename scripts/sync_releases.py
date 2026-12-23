@@ -45,6 +45,58 @@ GAME_CONFIGS = [
 
 WOW_ADDON_CONFIGS = [
     {
+        "slug": "tradechatui",
+        "name": "TradeChatUI",
+        "game": "WoW: Forever",
+        "category": "wow-forever",
+        "source_dir": "/home/vapok/Modding/WoW Forever/TradeChatUI",
+        "toc_file": "TradeChatUI.toc",
+        "curseforge_project_id": "1895406",
+        "curseforge_url": "https://www.curseforge.com/wow/addons/tradechatui",
+        "website_url": "https://github.com/Vapok/TradeChatUI",
+        "description": "Personal Trade chat feed sorting WTS, WTB, and Services posts with character relevance matching, quiet Trade Chat tab, per-player threaded Whispers, and an ad composer for World of Warcraft: Forever.",
+        "image": "/assets/images/mods/tradechatui/tradechatui-og.png",
+        "telemetry": False,
+        "gallery": [
+            {
+                "image": "/assets/images/mods/tradechatui/gallery/01-selling-tab.png",
+                "thumb": "/assets/images/mods/tradechatui/gallery/01-selling-tab.png",
+                "title": "Selling Tab (WTS Feed)",
+                "desc": "Sorted WTS goods listings with All/Relevant toggle, duplicate collapsing, item icons, and one-click Whisper, Snooze, and Dismiss controls."
+            },
+            {
+                "image": "/assets/images/mods/tradechatui/gallery/02-buying-tab.png",
+                "thumb": "/assets/images/mods/tradechatui/gallery/02-buying-tab.png",
+                "title": "Buying Tab (WTB Feed)",
+                "desc": "Live WTB goods requests and item-linked LF posts with instant search filtering, expiry timers, and character relevance highlighting."
+            },
+            {
+                "image": "/assets/images/mods/tradechatui/gallery/03-services-tab.png",
+                "thumb": "/assets/images/mods/tradechatui/gallery/03-services-tab.png",
+                "title": "Services Tab (Crafting & Class)",
+                "desc": "Crafting and class service offers (LFW/WTS) and requests (LF/WTB) with profession badges, lockbox skill filtering, and snooze controls."
+            },
+            {
+                "image": "/assets/images/mods/tradechatui/gallery/04-advertise-tab.png",
+                "thumb": "/assets/images/mods/tradechatui/gallery/04-advertise-tab.png",
+                "title": "Advertise Tab & Ad Composer",
+                "desc": "Saved ad templates, profession/class/bag Source Browser, live %sl% skill-level preview, repeat timer, and click-to-post campaign controls."
+            },
+            {
+                "image": "/assets/images/mods/tradechatui/gallery/05-trade-chat-tab.png",
+                "thumb": "/assets/images/mods/tradechatui/gallery/05-trade-chat-tab.png",
+                "title": "Trade Chat Tab",
+                "desc": "Dedicated Trade chat window with Trade Only/All toggle, chatter filtering, 255-character compose bar, item linking, and sent-message history."
+            },
+            {
+                "image": "/assets/images/mods/tradechatui/gallery/06-whispers-tab.png",
+                "thumb": "/assets/images/mods/tradechatui/gallery/06-whispers-tab.png",
+                "title": "Whispers Tab (Threaded Comms)",
+                "desc": "Per-player whisper threads with inline Feed context, Invite/Snooze/Close actions, and automatic idle cleanup outside cities."
+            }
+        ]
+    },
+    {
         "slug": "community-dkp-forever",
         "name": "CommunityDKP Forever",
         "game": "WoW: Forever",
@@ -55,7 +107,7 @@ WOW_ADDON_CONFIGS = [
         "curseforge_url": "https://www.curseforge.com/wow/addons/community-dkp-forever-premier-raiding-guild-dkp",
         "website_url": "https://github.com/Vapok/CommunityDKPForever",
         "wiki_url": "https://github.com/Vapok/CommunityDKPForever/wiki/Home",
-        "description": "Complete guild & Community Teams DKP management, live loot bidding, Zero Sum Roll, raid timer, and history tracking built for World of Warcraft: Forever.",
+        "description": "Complete guild & Community Teams raid loot management supporting 4 DKP modes (including Zero Sum Roll) and 2 Non-DKP modes (MS > OS +1 and Loot Council), live bidding, raid timer, and audit history for World of Warcraft: Forever.",
         "image": "/assets/images/mods/community-dkp-forever/community-dkp-forever-og.png",
         "telemetry": False,
         "gallery": [

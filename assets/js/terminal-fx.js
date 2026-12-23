@@ -649,82 +649,109 @@ function initCyberLightbox() {
    ========================================================================== */
 function initFeaturedSpotlight() {
   const container = document.querySelector('.featured-spotlight-box');
-  if (!container) return;
+  if (container) {
+    const stage = document.getElementById('featured-preview-stage');
+    const mainImg = document.getElementById('featured-preview-img');
+    const frameFile = document.getElementById('featured-frame-file');
+    const capTitle = document.getElementById('featured-caption-title');
+    const capDesc = document.getElementById('featured-caption-desc');
+    const expandBtn = document.getElementById('featured-expand-btn');
+    const buttons = Array.from(container.querySelectorAll('.featured-thumb-btn'));
 
-  const stage = document.getElementById('featured-preview-stage');
-  const mainImg = document.getElementById('featured-preview-img');
-  const frameFile = document.getElementById('featured-frame-file');
-  const capTitle = document.getElementById('featured-caption-title');
-  const capDesc = document.getElementById('featured-caption-desc');
-  const expandBtn = document.getElementById('featured-expand-btn');
-  const buttons = Array.from(container.querySelectorAll('.featured-thumb-btn'));
+    if (mainImg && buttons.length) {
+      const featuredItems = buttons.map(btn => ({
+        src: btn.getAttribute('data-img'),
+        title: btn.getAttribute('data-title') || '',
+        desc: btn.getAttribute('data-desc') || ''
+      }));
 
-  if (!mainImg || !buttons.length) return;
+      let activeIndex = 0;
 
-  const featuredItems = buttons.map(btn => ({
-    src: btn.getAttribute('data-img'),
-    title: btn.getAttribute('data-title') || '',
-    desc: btn.getAttribute('data-desc') || ''
-  }));
+      function switchFeatured(idx) {
+        if (idx < 0 || idx >= buttons.length) return;
+        activeIndex = idx;
+        const btn = buttons[idx];
+        const imgUrl = btn.getAttribute('data-img');
+        const file = btn.getAttribute('data-file');
+        const title = btn.getAttribute('data-title');
+        const desc = btn.getAttribute('data-desc');
 
-  let activeIndex = 0;
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
 
-  function switchFeatured(idx) {
-    if (idx < 0 || idx >= buttons.length) return;
-    activeIndex = idx;
-    const btn = buttons[idx];
-    const imgUrl = btn.getAttribute('data-img');
-    const file = btn.getAttribute('data-file');
-    const title = btn.getAttribute('data-title');
-    const desc = btn.getAttribute('data-desc');
+        if (mainImg && imgUrl) {
+          mainImg.style.opacity = '0.3';
+          mainImg.src = imgUrl;
+          mainImg.alt = title || 'Featured Mod Screenshot';
+          mainImg.onload = () => {
+            mainImg.style.opacity = '1';
+          };
+        }
 
-    buttons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+        if (frameFile && file) {
+          frameFile.textContent = `// FEED: ${file}`;
+        }
+        if (capTitle && title) {
+          capTitle.textContent = title;
+        }
+        if (capDesc && desc) {
+          capDesc.textContent = desc;
+        }
+      }
 
-    if (mainImg && imgUrl) {
-      mainImg.style.opacity = '0.3';
-      mainImg.src = imgUrl;
-      mainImg.alt = title || 'Featured Mod Screenshot';
-      mainImg.onload = () => {
-        mainImg.style.opacity = '1';
-      };
-    }
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => switchFeatured(idx));
+      });
 
-    if (frameFile && file) {
-      frameFile.textContent = `// FEED: ${file}`;
-    }
-    if (capTitle && title) {
-      capTitle.textContent = title;
-    }
-    if (capDesc && desc) {
-      capDesc.textContent = desc;
+      function triggerLightbox() {
+        if (typeof window.openCyberLightbox === 'function') {
+          window.openCyberLightbox(featuredItems, activeIndex);
+        }
+      }
+
+      if (stage) {
+        stage.addEventListener('click', triggerLightbox);
+        stage.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerLightbox();
+          }
+        });
+      }
+
+      if (expandBtn) {
+        expandBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerLightbox();
+        });
+      }
     }
   }
 
-  buttons.forEach((btn, idx) => {
-    btn.addEventListener('click', () => switchFeatured(idx));
-  });
-
-  function triggerLightbox() {
-    if (typeof window.openCyberLightbox === 'function') {
-      window.openCyberLightbox(featuredItems, activeIndex);
+  const secondaryStage = document.getElementById('secondary-preview-stage');
+  const secondaryDataEl = document.getElementById('secondary-featured-gallery-data');
+  if (secondaryStage && secondaryDataEl) {
+    let secondaryItems = [];
+    try {
+      secondaryItems = JSON.parse(secondaryDataEl.textContent || '[]');
+    } catch (e) {
+      secondaryItems = [];
     }
-  }
 
-  if (stage) {
-    stage.addEventListener('click', triggerLightbox);
-    stage.addEventListener('keydown', (e) => {
+    function openSecondaryGallery() {
+      if (secondaryItems.length && typeof window.openCyberLightbox === 'function') {
+        window.openCyberLightbox(secondaryItems, 0);
+      } else {
+        window.location.href = '/mods/community-dkp-forever/#gallery';
+      }
+    }
+
+    secondaryStage.addEventListener('click', openSecondaryGallery);
+    secondaryStage.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        triggerLightbox();
+        openSecondaryGallery();
       }
-    });
-  }
-
-  if (expandBtn) {
-    expandBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      triggerLightbox();
     });
   }
 }
@@ -1932,6 +1959,7 @@ function initBootloaderAndCli() {
     const fuelBtn = document.getElementById('header-fuel-btn');
     const heroAscii = document.querySelector('.hero-ascii-section');
     const featuredMod = document.getElementById('featured-mod') || document.querySelector('.featured-spotlight-section');
+    const secondaryFeaturedMod = document.getElementById('secondary-featured-mod');
     const modsSection = document.getElementById('mods');
     const logsSection = document.getElementById('logs');
     const fuelSection = document.getElementById('fuel');
@@ -1941,7 +1969,7 @@ function initBootloaderAndCli() {
     const mainContent = document.getElementById('main-content') || document.querySelector('.page-content') || document.querySelector('main');
 
     // 1. Immediately hide all sections with transition: none BEFORE unhiding system-offline
-    const sectionsToHide = [heroAscii, featuredMod, modsSection, logsSection, fuelSection, partnerSection, aboutSection, footer, !isHomepage ? mainContent : null, navMenu, fuelBtn];
+    const sectionsToHide = [heroAscii, featuredMod, secondaryFeaturedMod, modsSection, logsSection, fuelSection, partnerSection, aboutSection, footer, !isHomepage ? mainContent : null, navMenu, fuelBtn];
     sectionsToHide.forEach((sec) => {
       if (sec) {
         sec.style.transition = 'none';
@@ -2013,12 +2041,18 @@ function initBootloaderAndCli() {
     }, 3200);
 
     setTimeout(() => {
-      printLine('[4.20s] Mounting spotlight release (BepInEx.ConfigDrawers)... OK', 'info');
+      printLine('[4.20s] Mounting spotlight releases (TradeChatUI, CommunityDKP Forever)... OK', 'info');
       if (featuredMod) {
         featuredMod.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
         featuredMod.style.opacity = '1';
         featuredMod.style.transform = 'translateY(0)';
         decodeTextElement(featuredMod, 2000);
+      }
+      if (secondaryFeaturedMod) {
+        secondaryFeaturedMod.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        secondaryFeaturedMod.style.opacity = '1';
+        secondaryFeaturedMod.style.transform = 'translateY(0)';
+        decodeTextElement(secondaryFeaturedMod, 1800);
       }
     }, 4200);
 
@@ -2083,7 +2117,7 @@ function initBootloaderAndCli() {
       }
 
       // Reset styles cleanly
-      [heroAscii, featuredMod, modsSection, logsSection, fuelSection, partnerSection, aboutSection, footer, mainContent, navMenu, fuelBtn].forEach((sec) => {
+      [heroAscii, featuredMod, secondaryFeaturedMod, modsSection, logsSection, fuelSection, partnerSection, aboutSection, footer, mainContent, navMenu, fuelBtn].forEach((sec) => {
         if (sec) {
           sec.style.opacity = '';
           sec.style.transform = '';
@@ -2122,6 +2156,7 @@ function initBootloaderAndCli() {
     const fuelBtn = document.getElementById('header-fuel-btn');
     const heroAscii = document.querySelector('.hero-ascii-section');
     const featuredMod = document.getElementById('featured-mod') || document.querySelector('.featured-spotlight-section');
+    const secondaryFeaturedMod = document.getElementById('secondary-featured-mod');
     const modsSection = document.getElementById('mods');
     const logsSection = document.getElementById('logs');
     const fuelSection = document.getElementById('fuel');
@@ -2187,6 +2222,12 @@ function initBootloaderAndCli() {
         featuredMod.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         featuredMod.style.opacity = '0';
         featuredMod.style.transform = 'translateY(15px)';
+      }
+      if (secondaryFeaturedMod) {
+        encodeTextElement(secondaryFeaturedMod, 800);
+        secondaryFeaturedMod.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        secondaryFeaturedMod.style.opacity = '0';
+        secondaryFeaturedMod.style.transform = 'translateY(15px)';
       }
     }, 3500);
 

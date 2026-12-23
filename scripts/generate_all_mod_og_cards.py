@@ -512,19 +512,19 @@ MODS_CATALOGUE = [
         "slug": "community-dkp-forever",
         "title": "CommunityDKP Forever",
         "game": "WOW: FOREVER",
-        "version": "v1.2.0",
+        "version": "v2.0.0",
         "downloads": "CURSEFORGE",
-        "subtitle": "Premier Raiding PuG & Guild DKP / Loot Tracking System",
-        "desc": "Complete guild & Community Teams DKP management, live loot bidding, Zero Sum Roll, raid timer, and audit history for World of Warcraft: Forever.",
+        "subtitle": "Premier Raiding PuG & Guild DKP / Loot Council / MS > OS +1",
+        "desc": "Guild & Community Teams raid loot with 4 DKP modes (incl. Zero Sum Roll), MS > OS +1, Loot Council, and audit history.",
         "pills": [
             (":: GUILD MODE & COMMUNITY TEAMS", (0, 245, 155)),
             (":: 4 DKP MODES + ZERO SUM ROLL", (251, 191, 36)),
-            (":: LIVE OFFICER & RAIDER BIDDING", (56, 189, 248)),
+            (":: MS > OS +1 & LOOT COUNCIL", (56, 189, 248)),
             (":: RAID TIMER & LOOT AUDIT LOGS", (192, 132, 252))
         ],
         "specs": [
-            ("BIDDING MODES  :", "Minimum Bid, Static Values, Roll-Based, Zero Sum & Zero Sum Roll"),
-            ("CROSS-GUILD    :", "Team Codes, Leader/Co-Leader/Master Looter roles & isolated DKP"),
+            ("LOOTING MODES  :", "Min Bid, Static, Roll, Zero Sum (+Roll), MS > OS +1 & Loot Council"),
+            ("CROSS-GUILD    :", "Team Codes, Leader/Co-Leader/Master Looter roles & isolated rosters"),
             ("COMPATIBILITY  :", "World of Warcraft: Forever 1.60.1 (Interface 16001) on CurseForge")
         ],
         "prompt": "RAID PROTOCOL: Run guild raids and cross-guild community teams with zero friction.",
@@ -553,6 +553,29 @@ MODS_CATALOGUE = [
         "prompt": "QUEST CONTROL: Take full command of your quest log tracking and cleanup workflow.",
         "tag": "[ CURSEFORGE ]",
         "glow": (56, 189, 248, 30)
+    },
+    {
+        "slug": "tradechatui",
+        "title": "TradeChatUI",
+        "game": "WOW: FOREVER",
+        "version": "v1.0.2",
+        "downloads": "CURSEFORGE",
+        "subtitle": "Personal Trade Feed, Threaded Whispers & Ad Composer",
+        "desc": "Sorts Trade into Selling, Buying, and Services tabs with relevance matching, quiet chat, Whispers, and ad templates.",
+        "pills": [
+            (":: SORTED WTS / WTB / SERVICES", (0, 245, 155)),
+            (":: CHARACTER RELEVANCE MATCHING", (251, 191, 36)),
+            (":: THREADED WHISPERS & CHAT", (56, 189, 248)),
+            (":: AD COMPOSER & %SL% TOKENS", (192, 132, 252))
+        ],
+        "specs": [
+            ("WORKSPACE      :", "Six native WoW tabs with All/Relevant filters & duplicate collapsing"),
+            ("AD CAMPAIGNS   :", "Saved templates, Source Browser, tag helpers & click-to-post timers"),
+            ("COMPATIBILITY  :", "World of Warcraft: Forever 1.60.1 (Interface 16001) on CurseForge")
+        ],
+        "prompt": "TRADE COMMAND: Turn chaotic Trade chat into a calm, character-matched workspace.",
+        "tag": "[ CURSEFORGE ]",
+        "glow": (251, 191, 36, 30)
     }
 ]
 
